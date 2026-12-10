@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0713">
-<meta name="description" content="Zehnix — Offline-first web tools, browser extensions, watermarked study resources, and AI creative studio.">
+<meta name="description" content="Zehnix — Offline-first web tools, watermarked study documents, and AI creative lab.">
 <meta property="og:title" content="Zehnix — Digital Ecosystem & Tools">
-<meta property="og:description" content="Offline-first web tools, browser extensions, study resources, and AI creative studio built by Zehnix.">
+<meta property="og:description" content="Offline-first web tools, watermarked study documents, and AI creative lab built by Zehnix.">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
   :root {
@@ -39,18 +39,17 @@
     --card: #181129;
     --card-hover: #211838;
     --fg: #EDE7F6;
-    --muted: #9E95B3;
+    --muted: #A69DBA;
     --accent: #A78BFA;
     --accent-deep: #6D28D9;
     --teal: #14B8A6;
     --amber: #F59E0B;
     --border: rgba(237, 231, 246, 0.1);
     --border-strong: rgba(167, 139, 250, 0.32);
-    --display: "Syne", system-ui, sans-serif;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
     --text: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, monospace;
     --pad: clamp(1.25rem, 5vw, 4.5rem);
-    --radius: 16px;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
 
@@ -65,7 +64,7 @@
     color: var(--fg);
     font-family: var(--text);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
     overflow-x: hidden;
@@ -94,18 +93,16 @@
   }
   .skip-link:focus { top: 1rem; }
 
-  /* Subtle SVG grain overlay */
   .grain {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 90;
-    opacity: 0.035;
+    opacity: 0.03;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .lite .grain, .reduce .grain { display: none; }
 
-  /* Scroll progress bar */
   .progress {
     position: fixed;
     inset: 0 0 auto 0;
@@ -117,16 +114,15 @@
     pointer-events: none;
   }
 
-  /* Initial hidden states only when JS + full motion active */
   .js:not(.reduce):not(.lite) [data-reveal],
-  .js:not(.reduce):not(.lite) [data-hero] { opacity: 0; transform: translateY(32px); }
+  .js:not(.reduce):not(.lite) [data-hero] { opacity: 0; transform: translateY(28px); }
   .js:not(.reduce):not(.lite) .split .wi { transform: translateY(115%); }
   .js:not(.reduce):not(.lite) .story .step:not(:first-child) { opacity: 0; }
 
-  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.18em; margin-bottom: -0.18em; }
   .wi { display: inline-block; will-change: transform; }
 
-  /* Top status bar */
+  /* Frosted top bar prevents text collision while scrolling */
   .topbar {
     position: fixed;
     inset: 0 0 auto 0;
@@ -134,24 +130,25 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.1rem var(--pad);
-    background: linear-gradient(to bottom, rgba(11, 7, 19, 0.9), rgba(11, 7, 19, 0));
-    pointer-events: none;
+    padding: 0.85rem var(--pad);
+    background: rgba(11, 7, 19, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(237, 231, 246, 0.07);
   }
-  .topbar > * { pointer-events: auto; }
 
   .brand-mark {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
     min-height: 44px;
-    padding: 0.25rem 0.5rem 0.25rem 0;
+    padding: 0.2rem 0.4rem 0.2rem 0;
   }
   .brand-mark svg { width: 28px; height: 28px; flex-shrink: 0; }
   .brand-word {
     font-family: var(--display);
     font-weight: 800;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     letter-spacing: 0.04em;
   }
   .brand-word .i-accent { color: var(--accent); }
@@ -160,14 +157,13 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.45rem 0.9rem;
+    padding: 0.42rem 0.85rem;
     border-radius: 999px;
-    background: rgba(20, 14, 34, 0.85);
+    background: rgba(24, 17, 41, 0.9);
     border: 1px solid var(--border);
     font-family: var(--mono);
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: var(--muted);
-    backdrop-filter: blur(10px);
   }
   .status-dot {
     width: 7px;
@@ -176,37 +172,39 @@
     background: var(--teal);
     box-shadow: 0 0 10px var(--teal);
   }
+  @media (max-width: 480px) {
+    .status-pill span:last-child { display: none; }
+    .status-pill::after { content: "Live"; }
+  }
 
   /* Bottom floating command dock */
   .dock-wrap {
     position: fixed;
-    inset: auto 0 max(1rem, env(safe-area-inset-bottom)) 0;
+    inset: auto 0 max(0.85rem, env(safe-area-inset-bottom)) 0;
     z-index: 70;
     display: flex;
     justify-content: center;
-    padding: 0 1rem;
+    padding: 0 0.75rem;
     pointer-events: none;
   }
   .dock {
     pointer-events: auto;
     display: flex;
     align-items: center;
-    gap: 0.25rem;
-    padding: 0.35rem;
+    gap: 0.2rem;
+    padding: 0.32rem;
     border-radius: 999px;
-    background: rgba(20, 14, 34, 0.88);
+    background: rgba(20, 14, 34, 0.92);
     border: 1px solid var(--border-strong);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
   }
-  .dock::-webkit-scrollbar { display: none; }
   .dock a {
-    padding: 0.55rem 0.95rem;
+    padding: 0.5rem 0.85rem;
     border-radius: 999px;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
     color: var(--muted);
     white-space: nowrap;
@@ -224,41 +222,49 @@
     color: var(--fg);
   }
   .dock a.dock-cta:hover { background: var(--accent); color: var(--bg); }
+  @media (max-width: 420px) {
+    .dock a { padding: 0.45rem 0.68rem; font-size: 0.78rem; }
+  }
 
-  /* Typography */
-  h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 0.96; letter-spacing: -0.03em; }
-  h1 { font-size: clamp(2.85rem, 8.8vw, 7.5rem); }
-  h2 { font-size: clamp(2.1rem, 5.2vw, 4.4rem); }
-  h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.1; }
+  /* Open, breathing typography */
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  h1 { font-size: clamp(2.65rem, 7.6vw, 6.4rem); }
+  h2 { font-size: clamp(2rem, 4.8vw, 4rem); }
+  h3 { font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.15; }
 
   .eyebrow {
     font-family: var(--mono);
     font-size: 0.78rem;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--accent);
   }
 
-  section { position: relative; scroll-margin-top: 4rem; }
+  section { position: relative; scroll-margin-top: 5.5rem; }
 
   /* HERO */
   .hero {
     min-height: 100svh;
     display: grid;
     grid-template-columns: 1.25fr 0.75fr;
-    align-items: end;
-    gap: 2rem;
-    padding: 6.5rem var(--pad) 6rem;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 6.5rem var(--pad) 5.5rem;
     overflow: hidden;
   }
   .hero-glow {
     position: absolute;
     right: -12vw;
-    top: -12vh;
-    width: min(65vw, 740px);
+    top: -10vh;
+    width: min(62vw, 700px);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle at 40% 40%, rgba(167, 139, 250, 0.28), rgba(109, 40, 217, 0.12) 48%, transparent 72%);
+    background: radial-gradient(circle at 40% 40%, rgba(167, 139, 250, 0.25), rgba(109, 40, 217, 0.1) 50%, transparent 72%);
     pointer-events: none;
     z-index: 0;
   }
@@ -266,18 +272,19 @@
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(to right, rgba(237, 231, 246, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(237, 231, 246, 0.035) 1px, transparent 1px);
+      linear-gradient(to right, rgba(237, 231, 246, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(237, 231, 246, 0.03) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black, transparent);
     pointer-events: none;
   }
   .hero-copy { position: relative; z-index: 2; }
+  .hero-copy .eyebrow { margin-bottom: 0.9rem; }
   .hero-copy p.lead {
     max-width: 46ch;
-    margin-top: 1.5rem;
+    margin-top: 1.4rem;
     color: var(--muted);
-    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    font-size: clamp(1rem, 1.3vw, 1.18rem);
   }
   .hero-actions {
     margin-top: 2rem;
@@ -292,7 +299,7 @@
     gap: 0.6rem;
     background: var(--fg);
     color: var(--bg);
-    padding: 0.9rem 1.65rem;
+    padding: 0.88rem 1.65rem;
     border-radius: 999px;
     font-weight: 700;
     min-height: 48px;
@@ -305,7 +312,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.9rem 1.5rem;
+    padding: 0.88rem 1.5rem;
     border-radius: 999px;
     border: 1px solid var(--border-strong);
     color: var(--fg);
@@ -321,12 +328,12 @@
     z-index: 2;
     align-self: center;
     justify-self: center;
-    width: min(100%, 380px);
+    width: min(100%, 360px);
     aspect-ratio: 1;
     display: grid;
     place-items: center;
     border-radius: 28px;
-    background: linear-gradient(145deg, rgba(24, 17, 41, 0.9), rgba(11, 7, 19, 0.95));
+    background: linear-gradient(145deg, rgba(24, 17, 41, 0.94), rgba(11, 7, 19, 0.98));
     border: 1px solid var(--border-strong);
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
     padding: 2.5rem;
@@ -345,19 +352,19 @@
   }
 
   @media (max-width: 899px) {
-    .hero { grid-template-columns: 1fr; padding: 6rem var(--pad) 6.5rem; align-content: start; }
-    .hero-stage { width: min(72vw, 260px); justify-self: start; margin-top: 1rem; padding: 1.75rem; }
+    .hero { grid-template-columns: 1fr; padding: 5.75rem var(--pad) 5.5rem; align-content: start; gap: 1.75rem; }
+    .hero-stage { width: min(60vw, 220px); justify-self: start; padding: 1.5rem; }
   }
 
   /* MANIFESTO WORD SCRUB */
-  .statement-sec { padding: clamp(5rem, 16vh, 11rem) var(--pad); border-top: 1px solid var(--border); }
+  .statement-sec { padding: clamp(4rem, 9vh, 6.5rem) var(--pad); border-top: 1px solid var(--border); }
   .statement {
     font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(1.85rem, 4.6vw, 4rem);
-    line-height: 1.14;
-    letter-spacing: -0.02em;
-    max-width: 24ch;
+    font-size: clamp(1.75rem, 4.2vw, 3.6rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    max-width: 26ch;
   }
 
   /* PINNED CRAFT STORY */
@@ -368,12 +375,12 @@
     grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: clamp(2rem, 5vw, 5rem);
-    padding: 0 var(--pad);
+    padding: 5rem var(--pad) 3rem;
     border-top: 1px solid var(--border);
   }
   .story .steps { position: relative; min-height: 16rem; }
   .story .step { position: absolute; inset: 0 auto auto 0; max-width: 40ch; }
-  .story .step h3 { font-size: clamp(1.9rem, 3.6vw, 3.1rem); margin: 0.6rem 0 1rem; }
+  .story .step h3 { font-size: clamp(1.85rem, 3.4vw, 2.9rem); margin: 0.6rem 0 1rem; }
   .story .step p { color: var(--muted); font-size: 1.05rem; }
 
   .story-visual {
@@ -405,17 +412,17 @@
   .story-screen {
     position: relative;
     z-index: 2;
-    background: rgba(11, 7, 19, 0.75);
+    background: rgba(11, 7, 19, 0.82);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 1.25rem;
   }
   .story-screen strong { display: block; font-family: var(--display); font-size: 1.35rem; margin-bottom: 0.35rem; }
-  .story-screen span { color: var(--muted); font-size: 0.92rem; display: block; }
+  .story-screen span { color: var(--muted); font-size: 0.94rem; display: block; }
 
   @media (max-width: 899px) {
-    .story { height: auto; grid-template-columns: 1fr; padding: 5rem var(--pad); }
-    .story .steps { min-height: 0; display: grid; gap: 2.5rem; }
+    .story { height: auto; grid-template-columns: 1fr; padding: 4.5rem var(--pad); }
+    .story .steps { min-height: 0; display: grid; gap: 2.25rem; }
     .story .step { position: static; opacity: 1 !important; transform: none !important; visibility: visible !important; }
     .story-visual { width: 100%; aspect-ratio: auto; gap: 1.25rem; }
   }
@@ -427,7 +434,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 5rem 0 4rem;
+    padding: 5.5rem 0 4rem;
     border-top: 1px solid var(--border);
   }
   .projects-head {
@@ -438,11 +445,7 @@
     align-items: flex-end;
     gap: 1.5rem;
   }
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .filter-btn {
     padding: 0.55rem 1.05rem;
     border-radius: 999px;
@@ -460,12 +463,7 @@
     color: var(--fg);
   }
 
-  .h-track {
-    display: flex;
-    gap: 1.5rem;
-    width: max-content;
-    padding: 0 var(--pad);
-  }
+  .h-track { display: flex; gap: 1.5rem; width: max-content; padding: 0 var(--pad); }
   .p-card {
     width: min(76vw, 430px);
     flex: none;
@@ -476,13 +474,13 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 360px;
+    min-height: 350px;
     transition: transform 0.25s var(--ease-out), border-color 0.25s, background 0.25s;
   }
   .p-card:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--card-hover); }
   .p-card[hidden] { display: none; }
 
-  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.4rem; }
   .p-cat { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
   .p-status {
     display: inline-flex;
@@ -532,54 +530,59 @@
   .p-link:hover { color: var(--accent); }
 
   @media (max-width: 899px) {
-    .projects-sec { min-height: auto; padding: 5rem 0; }
+    .projects-sec { min-height: auto; padding: 4.5rem 0; }
     .h-track { flex-direction: column; width: 100%; padding: 0 var(--pad); }
-    .p-card { width: 100%; min-height: 280px; }
+    .p-card { width: 100%; min-height: 270px; }
   }
   .lite .projects-sec, .reduce .projects-sec { min-height: auto; }
   .lite .h-track, .reduce .h-track { flex-wrap: wrap; width: 100%; }
 
-  /* STACKED PRINCIPLES CARDS */
-  .stack { padding: 6rem var(--pad); border-top: 1px solid var(--border); }
-  .stack-head { margin-bottom: 3rem; max-width: 36ch; }
+  /* STACKED PRINCIPLES CARDS — opaque + explicit z-index prevents bleed-through */
+  .stack { padding: 5.5rem var(--pad); border-top: 1px solid var(--border); }
+  .stack-head { margin-bottom: 3rem; max-width: 40ch; }
   .stack-head p { color: var(--muted); margin-top: 0.75rem; }
   .stack-card {
     position: sticky;
-    top: 13vh;
-    min-height: 42svh;
+    min-height: 40svh;
     border-radius: 24px;
     padding: clamp(1.75rem, 4vw, 3.25rem);
     margin-bottom: 2.5rem;
     border: 1px solid var(--border-strong);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow: hidden;
   }
-  .stack-card:nth-of-type(1) { background: #140E22; }
-  .stack-card:nth-of-type(2) { background: #1C1430; }
-  .stack-card:nth-of-type(3) { background: var(--accent-deep); border-color: var(--accent); }
-  .stack-card h3 { font-size: clamp(1.85rem, 4.2vw, 3.4rem); max-width: 18ch; }
-  .stack-card p { max-width: 44ch; color: rgba(237, 231, 246, 0.85); margin-top: 1rem; font-size: 1.05rem; }
+  .stack-card:nth-of-type(1) { top: 12vh; z-index: 1; background: #140E22; }
+  .stack-card:nth-of-type(2) { top: 14vh; z-index: 2; background: #1C1430; }
+  .stack-card:nth-of-type(3) { top: 16vh; z-index: 3; background: #5B21B6; border-color: var(--accent); }
+  .stack-card h3 { font-size: clamp(1.75rem, 3.8vw, 3.1rem); max-width: 20ch; }
+  .stack-card p { max-width: 46ch; color: rgba(237, 231, 246, 0.88); margin-top: 1rem; font-size: 1.05rem; }
+
+  @media (max-width: 899px) {
+    .stack-card { position: static; min-height: 0; margin-bottom: 1.5rem; }
+  }
 
   /* NUMBERS */
   .numbers {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 2rem;
-    padding: 5rem var(--pad);
+    padding: 4.5rem var(--pad);
     border-top: 1px solid var(--border);
   }
-  .numbers strong { display: block; font-family: var(--display); font-size: clamp(2.6rem, 6vw, 4.8rem); font-weight: 800; line-height: 1; color: var(--accent); }
-  .numbers span { display: block; margin-top: 0.4rem; color: var(--muted); font-size: 0.92rem; }
+  .numbers strong { display: block; font-family: var(--display); font-size: clamp(2.5rem, 5.5vw, 4.5rem); font-weight: 800; line-height: 1.05; color: var(--accent); }
+  .numbers span { display: block; margin-top: 0.45rem; color: var(--muted); font-size: 0.94rem; }
 
   /* CTA */
   .cta {
-    min-height: 75svh;
+    min-height: 70svh;
     display: grid;
     place-content: center;
     text-align: center;
-    padding: 5rem var(--pad) 7rem;
-    gap: 1.5rem;
+    padding: 4.5rem var(--pad) 6.5rem;
+    gap: 1.35rem;
     border-top: 1px solid var(--border);
   }
   .cta p { color: var(--muted); max-width: 44ch; margin: 0 auto; font-size: 1.08rem; }
@@ -628,11 +631,11 @@
 
 <nav class="dock-wrap" aria-label="Primary navigation">
   <div class="dock">
-    <a href="#top" class="active">Overview</a>
+    <a href="#top" class="active">Home</a>
     <a href="#craft">Craft</a>
-    <a href="#work">Ecosystem</a>
-    <a href="#principles">Standards</a>
-    <a href="#contact" class="dock-cta">Build With Me</a>
+    <a href="#work">Work</a>
+    <a href="#principles">Rules</a>
+    <a href="#contact" class="dock-cta">Contact</a>
   </div>
 </nav>
 
@@ -644,7 +647,7 @@
     <div class="hero-copy">
       <p class="eyebrow" data-hero>Zehnix Studio • Apps • AI Lab</p>
       <h1 class="split" data-split>Sharp tools.<br>Built to keep.</h1>
-      <p class="lead" data-hero>Offline-first web apps, browser extensions, watermarked study guides, and AI animated shorts — unified under one independent signature.</p>
+      <p class="lead" data-hero>Offline-first web apps, watermarked study guides, and AI creative projects — unified under one independent signature.</p>
       <div class="hero-actions" data-hero>
         <a class="btn-primary" href="#work">Explore Ecosystem</a>
         <a class="btn-ghost" href="#contact">Request Custom Work</a>
@@ -676,20 +679,20 @@
 
   <section class="story" id="craft">
     <div class="steps">
-      <article class="step" data-title="Zehnix PDF & Web Apps" data-meta="100% Client-Side • Zero Uploads" data-desc="Files stay on your computer or phone. Built with Astro, Service Workers, and zero tracking.">
+      <article class="step" data-title="Zehnix PDF &amp; Web Apps" data-meta="100% Client-Side • Zero Uploads" data-desc="Files stay on your computer or phone. Built with Astro, Service Workers, and zero tracking.">
         <span class="eyebrow">01 Web Tools</span>
         <h3>Privacy-first utilities</h3>
         <p>From splitting and signing PDFs on school PCs to fast offline PWAs — tools that work even when the internet drops.</p>
       </article>
-      <article class="step" data-title="Zehnix Browser Extension" data-meta="VULMS & DigiSkills • Offline Kit" data-desc="Clean dark mode, transcript PDF exports, and zero bloatware — engineered for Pakistani students.">
-        <span class="eyebrow">02 Extensions</span>
-        <h3>Focused student workflows</h3>
-        <p>De-bloated, custom-built browser helpers that save hours of repetitive clicks without external trackers.</p>
+      <article class="step" data-title="Study &amp; Word Packs" data-meta="Watermarked Docs • Clean Typesetting" data-desc="Vocabulary sheets, notes, and printable PDFs stamped cleanly with the Zehnix signature.">
+        <span class="eyebrow">02 Docs &amp; Resources</span>
+        <h3>Clean study deliverables</h3>
+        <p>Thoughtfully structured word-meaning guides and printable handouts that carry a consistent, recognizable mark.</p>
       </article>
-      <article class="step" data-title="AI Studio & Docs" data-meta="3D Shorts • Watermarked Guides" data-desc="Consistent visual identity across animated stories, study notes, and client deliverables.">
-        <span class="eyebrow">03 Creative & Docs</span>
-        <h3>Stories &amp; study packs</h3>
-        <p>AI-assisted 3D animated shorts and cleanly typeset vocabulary &amp; study documents stamped with the Zehnix signature.</p>
+      <article class="step" data-title="AI Creative Lab" data-meta="Visuals • Video Experiments" data-desc="AI-assisted visual storytelling and custom media experiments built for clarity and impact.">
+        <span class="eyebrow">03 AI Studio</span>
+        <h3>Creative experiments</h3>
+        <p>Blending modern AI workflows with tight art direction so every video and visual asset feels intentional.</p>
       </article>
     </div>
 
@@ -716,8 +719,8 @@
       <div class="filter-bar" role="group" aria-label="Filter projects by category">
         <button class="filter-btn" data-filter="all" aria-pressed="true">All</button>
         <button class="filter-btn" data-filter="tools" aria-pressed="false">Web Tools</button>
-        <button class="filter-btn" data-filter="extensions" aria-pressed="false">Extensions</button>
-        <button class="filter-btn" data-filter="studio" aria-pressed="false">AI &amp; Docs</button>
+        <button class="filter-btn" data-filter="docs" aria-pressed="false">Docs &amp; Guides</button>
+        <button class="filter-btn" data-filter="studio" aria-pressed="false">AI Lab</button>
       </div>
     </div>
 
@@ -728,14 +731,14 @@
     <div class="stack-head">
       <p class="eyebrow">How It Scales</p>
       <h2 data-reveal>Built to grow without rewrites</h2>
-      <p data-reveal>One central registry powers the entire hub. Add a new app, doc pack, or video channel in seconds.</p>
+      <p data-reveal>One central registry powers the entire hub. Add a new app, doc pack, or AI project in seconds.</p>
     </div>
 
     <article class="stack-card">
       <span class="eyebrow">01 • Zero Bloat</span>
       <div>
         <h3>Offline-first &amp; fast on mid-range phones</h3>
-        <p>Every tool is designed for real-world Pakistani connections — lightweight assets, instant loads, and no forced sign-ups.</p>
+        <p>Every tool is designed for real-world connections — lightweight assets, instant loads, and no forced sign-ups.</p>
       </div>
     </article>
 
@@ -743,7 +746,7 @@
       <span class="eyebrow">02 • One Signature</span>
       <div>
         <h3>Watermark, footer &amp; brand lockup</h3>
-        <p>Whether it is a shared Word doc, a school PC utility, or a 3D animated short, people immediately recognize who built it.</p>
+        <p>Whether it is a shared Word doc, a school PC utility, or an AI video, people immediately recognize who built it.</p>
       </div>
     </article>
 
@@ -759,11 +762,11 @@
   <section class="numbers" aria-label="Ecosystem Snapshot">
     <div data-reveal><strong data-count="11">0</strong><span>PDF tools shipped offline</span></div>
     <div data-reveal><strong data-count="100">0</strong><span>Percent client-side privacy</span></div>
-    <div data-reveal><strong data-count="4">0</strong><span>Active creative verticals</span></div>
+    <div data-reveal><strong data-count="3">0</strong><span>Core creative pillars</span></div>
   </section>
 
   <section class="cta" id="contact">
-    <p class="eyebrow" data-reveal>Custom Tools • Sites • Docs • AI Videos</p>
+    <p class="eyebrow" data-reveal>Apps • Tools • Docs • AI Lab</p>
     <h2 class="split" data-split>Need something built with this craft?</h2>
     <p data-reveal>From custom web utilities and clean study documents to AI-assisted creative projects — reach out directly.</p>
     <div class="cta-actions" data-reveal>
@@ -905,24 +908,15 @@
       });
     });
 
-    var cards = gsap.utils.toArray('.stack-card');
-    cards.slice(0, -1).forEach(function (card, i) {
-      gsap.to(card, {
-        scale: 0.93, opacity: 0.55, ease: 'none', transformOrigin: 'center top',
-        scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 15%', scrub: true }
-      });
-    });
-
-    gsap.utils.toArray('[data-count]').forEach(function (el) {
-      var obj = { v: 0 };
-      gsap.to(obj, {
-        v: parseFloat(el.dataset.count), duration: 1.8, ease: 'power2.out',
-        onUpdate: function () { el.textContent = Math.round(obj.v).toLocaleString(); },
-        scrollTrigger: { trigger: el, start: 'top 90%', once: true }
-      });
-    });
-
     if (desktop) {
+      var cards = gsap.utils.toArray('.stack-card');
+      cards.slice(0, -1).forEach(function (card, i) {
+        gsap.to(card, {
+          scale: 0.95, ease: 'none', transformOrigin: 'center top',
+          scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 16%', scrub: true }
+        });
+      });
+
       var steps = gsap.utils.toArray('.story .step');
       var idxEl = document.getElementById('story-index');
       var tEl = document.getElementById('story-card-title');
@@ -976,6 +970,15 @@
         }
       });
     }
+
+    gsap.utils.toArray('[data-count]').forEach(function (el) {
+      var obj = { v: 0 };
+      gsap.to(obj, {
+        v: parseFloat(el.dataset.count), duration: 1.8, ease: 'power2.out',
+        onUpdate: function () { el.textContent = Math.round(obj.v).toLocaleString(); },
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+      });
+    });
   });
 
   gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });

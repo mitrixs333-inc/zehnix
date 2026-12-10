@@ -1,8 +1,6 @@
 /* ==========================================================================
    EXPANDABLE PROJECT REGISTRY
-   To add a new app, extension, doc, or video channel:
-   Copy any object below, paste it into the array, and push to GitHub.
-   Categories: "tools" | "extensions" | "studio"
+   Categories: "tools" | "docs" | "studio"
    States: "live" | "preview" | "soon"
    ========================================================================== */
 window.ZEHNIX_PROJECTS = [
@@ -29,36 +27,25 @@ window.ZEHNIX_PROJECTS = [
     cta: "View Preview"
   },
   {
-    title: "Zehnix LMS Extension",
-    category: "extensions",
-    categoryLabel: "Chrome Extension",
-    state: "live",
-    stateLabel: "v1.0.1",
-    description: "Custom offline-first Chrome extension for VULMS and DigiSkills with Dark Mode, academic calendar, and clean PDF transcript exports.",
-    tags: ["Manifest V3", "VULMS", "DigiSkills"],
-    url: "#contact",
-    cta: "Request Build"
-  },
-  {
-    title: "SheroBhai & ChintuKhaala",
-    category: "studio",
-    categoryLabel: "AI Video Studio",
-    state: "preview",
-    stateLabel: "In Production",
-    description: "3D animated short-form stories crafted for Pakistani families and kids — stamped with the Zehnix corner signature.",
-    tags: ["3D AI Shorts", "Storytelling"],
-    url: "#contact",
-    cta: "Watch & Updates"
-  },
-  {
     title: "Zehnix Study & Word Packs",
-    category: "studio",
+    category: "docs",
     categoryLabel: "Docs & Resources",
     state: "live",
     stateLabel: "Active",
-    description: "Cleanly formatted vocabulary sheets, physics notes, and exam prep PDFs carrying the Zehnix watermark and footer.",
+    description: "Cleanly formatted vocabulary sheets, notes, and exam prep PDFs carrying the Zehnix watermark and footer.",
     tags: ["Watermarked Docs", "Education"],
     url: "#contact",
     cta: "Get Resources"
+  },
+  {
+    title: "Zehnix AI Studio",
+    category: "studio",
+    categoryLabel: "AI Video & Visuals",
+    state: "preview",
+    stateLabel: "In Lab",
+    description: "AI-generated visual stories, short-form videos, and branded media experiments carrying the Zehnix corner mark.",
+    tags: ["AI Video", "Creative Lab"],
+    url: "#contact",
+    cta: "See Updates"
   }
 ];

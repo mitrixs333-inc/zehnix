@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0713">
+<meta name="description" content="Zehnix — Offline-first web tools, browser extensions, watermarked study resources, and AI creative studio.">
+<meta property="og:title" content="Zehnix — Digital Ecosystem & Tools">
+<meta property="og:description" content="Offline-first web tools, browser extensions, study resources, and AI creative studio built by Zehnix.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<meta property="og:image" content="/assets/zehnix_social_banner_1200x630.png">
+<title>Zehnix — Digital Ecosystem &amp; Tools</title>
+
+<script>
+  document.documentElement.classList.replace('no-js', 'js');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce');
+  }
+  (function () {
+    var c = navigator.connection || {};
+    var lite = c.saveData || /(^|-)2g$/.test(c.effectiveType || '') ||
+      (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2;
+    if (lite) document.documentElement.classList.add('lite');
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0713;
+    --bg-elev: #140E22;
+    --card: #181129;
+    --card-hover: #211838;
+    --fg: #EDE7F6;
+    --muted: #9E95B3;
+    --accent: #A78BFA;
+    --accent-deep: #6D28D9;
+    --teal: #14B8A6;
+    --amber: #F59E0B;
+    --border: rgba(237, 231, 246, 0.1);
+    --border-strong: rgba(167, 139, 250, 0.32);
+    --display: "Syne", system-ui, sans-serif;
+    --text: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --pad: clamp(1.25rem, 5vw, 4.5rem);
+    --radius: 16px;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent-deep); color: var(--fg); }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: var(--pad);
+    z-index: 200;
+    background: var(--fg);
+    color: var(--bg);
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 700;
+    transition: top 0.2s var(--ease-out);
+  }
+  .skip-link:focus { top: 1rem; }
+
+  /* Subtle SVG grain overlay */
+  .grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .lite .grain, .reduce .grain { display: none; }
+
+  /* Scroll progress bar */
+  .progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--teal));
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  /* Initial hidden states only when JS + full motion active */
+  .js:not(.reduce):not(.lite) [data-reveal],
+  .js:not(.reduce):not(.lite) [data-hero] { opacity: 0; transform: translateY(32px); }
+  .js:not(.reduce):not(.lite) .split .wi { transform: translateY(115%); }
+  .js:not(.reduce):not(.lite) .story .step:not(:first-child) { opacity: 0; }
+
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  .wi { display: inline-block; will-change: transform; }
+
+  /* Top status bar */
+  .topbar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem var(--pad);
+    background: linear-gradient(to bottom, rgba(11, 7, 19, 0.9), rgba(11, 7, 19, 0));
+    pointer-events: none;
+  }
+  .topbar > * { pointer-events: auto; }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    padding: 0.25rem 0.5rem 0.25rem 0;
+  }
+  .brand-mark svg { width: 28px; height: 28px; flex-shrink: 0; }
+  .brand-word {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+  }
+  .brand-word .i-accent { color: var(--accent); }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(20, 14, 34, 0.85);
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    backdrop-filter: blur(10px);
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 10px var(--teal);
+  }
+
+  /* Bottom floating command dock */
+  .dock-wrap {
+    position: fixed;
+    inset: auto 0 max(1rem, env(safe-area-inset-bottom)) 0;
+    z-index: 70;
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem;
+    pointer-events: none;
+  }
+  .dock {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.35rem;
+    border-radius: 999px;
+    background: rgba(20, 14, 34, 0.88);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(16px);
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dock::-webkit-scrollbar { display: none; }
+  .dock a {
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.2s, background 0.2s;
+  }
+  .dock a:hover, .dock a.active {
+    color: var(--fg);
+    background: rgba(167, 139, 250, 0.16);
+  }
+  .dock a.dock-cta {
+    background: var(--accent-deep);
+    color: var(--fg);
+  }
+  .dock a.dock-cta:hover { background: var(--accent); color: var(--bg); }
+
+  /* Typography */
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 0.96; letter-spacing: -0.03em; }
+  h1 { font-size: clamp(2.85rem, 8.8vw, 7.5rem); }
+  h2 { font-size: clamp(2.1rem, 5.2vw, 4.4rem); }
+  h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.1; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  section { position: relative; scroll-margin-top: 4rem; }
+
+  /* HERO */
+  .hero {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: end;
+    gap: 2rem;
+    padding: 6.5rem var(--pad) 6rem;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute;
+    right: -12vw;
+    top: -12vh;
+    width: min(65vw, 740px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, rgba(167, 139, 250, 0.28), rgba(109, 40, 217, 0.12) 48%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(237, 231, 246, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(237, 231, 246, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black, transparent);
+    pointer-events: none;
+  }
+  .hero-copy { position: relative; z-index: 2; }
+  .hero-copy p.lead {
+    max-width: 46ch;
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+  }
+  .hero-actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--fg);
+    color: var(--bg);
+    padding: 0.9rem 1.65rem;
+    border-radius: 999px;
+    font-weight: 700;
+    min-height: 48px;
+    transition: transform 0.16s var(--ease-out), background 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    color: var(--fg);
+    font-weight: 600;
+    min-height: 48px;
+    transition: background 0.2s, transform 0.16s var(--ease-out);
+  }
+  .btn-ghost:hover { background: rgba(167, 139, 250, 0.12); transform: translateY(-2px); }
+  .btn-ghost:active { transform: scale(0.97); }
+
+  .hero-stage {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 380px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 28px;
+    background: linear-gradient(145deg, rgba(24, 17, 41, 0.9), rgba(11, 7, 19, 0.95));
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    padding: 2.5rem;
+  }
+  .hero-stage svg { width: 100%; height: 100%; overflow: visible; }
+  .hero-stage-tag {
+    position: absolute;
+    bottom: 1rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 899px) {
+    .hero { grid-template-columns: 1fr; padding: 6rem var(--pad) 6.5rem; align-content: start; }
+    .hero-stage { width: min(72vw, 260px); justify-self: start; margin-top: 1rem; padding: 1.75rem; }
+  }
+
+  /* MANIFESTO WORD SCRUB */
+  .statement-sec { padding: clamp(5rem, 16vh, 11rem) var(--pad); border-top: 1px solid var(--border); }
+  .statement {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.85rem, 4.6vw, 4rem);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    max-width: 24ch;
+  }
+
+  /* PINNED CRAFT STORY */
+  .story {
+    height: 100svh;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding: 0 var(--pad);
+    border-top: 1px solid var(--border);
+  }
+  .story .steps { position: relative; min-height: 16rem; }
+  .story .step { position: absolute; inset: 0 auto auto 0; max-width: 40ch; }
+  .story .step h3 { font-size: clamp(1.9rem, 3.6vw, 3.1rem); margin: 0.6rem 0 1rem; }
+  .story .step p { color: var(--muted); font-size: 1.05rem; }
+
+  .story-visual {
+    position: relative;
+    width: min(100%, 480px);
+    aspect-ratio: 4 / 3;
+    justify-self: center;
+    border-radius: 24px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .story-visual-ring {
+    position: absolute;
+    right: -25%;
+    bottom: -35%;
+    width: 75%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent-deep), var(--accent), var(--teal), var(--bg-elev));
+    opacity: 0.25;
+    pointer-events: none;
+  }
+  .story-chip-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); position: relative; z-index: 2; }
+  .story-screen {
+    position: relative;
+    z-index: 2;
+    background: rgba(11, 7, 19, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+  .story-screen strong { display: block; font-family: var(--display); font-size: 1.35rem; margin-bottom: 0.35rem; }
+  .story-screen span { color: var(--muted); font-size: 0.92rem; display: block; }
+
+  @media (max-width: 899px) {
+    .story { height: auto; grid-template-columns: 1fr; padding: 5rem var(--pad); }
+    .story .steps { min-height: 0; display: grid; gap: 2.5rem; }
+    .story .step { position: static; opacity: 1 !important; transform: none !important; visibility: visible !important; }
+    .story-visual { width: 100%; aspect-ratio: auto; gap: 1.25rem; }
+  }
+
+  /* EXPANDABLE PROJECTS RAIL */
+  .projects-sec {
+    min-height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 0 4rem;
+    border-top: 1px solid var(--border);
+  }
+  .projects-head {
+    padding: 0 var(--pad) 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .filter-btn {
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    min-height: 44px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .filter-btn:hover { color: var(--fg); border-color: var(--border-strong); }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--accent-deep);
+    border-color: var(--accent);
+    color: var(--fg);
+  }
+
+  .h-track {
+    display: flex;
+    gap: 1.5rem;
+    width: max-content;
+    padding: 0 var(--pad);
+  }
+  .p-card {
+    width: min(76vw, 430px);
+    flex: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 360px;
+    transition: transform 0.25s var(--ease-out), border-color 0.25s, background 0.25s;
+  }
+  .p-card:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--card-hover); }
+  .p-card[hidden] { display: none; }
+
+  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .p-cat { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .p-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .p-status[data-state="live"] { color: var(--teal); border: 1px solid rgba(20, 184, 166, 0.3); }
+  .p-status[data-state="preview"] { color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.3); }
+  .p-status[data-state="soon"] { color: var(--muted); border: 1px solid var(--border); }
+
+  .p-body h3 { margin-bottom: 0.75rem; }
+  .p-body p { color: var(--muted); font-size: 0.96rem; }
+
+  .p-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.25rem; }
+  .p-tags span {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    background: rgba(11, 7, 19, 0.65);
+    border: 1px solid var(--border);
+  }
+
+  .p-foot {
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .p-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--fg);
+    min-height: 44px;
+  }
+  .p-link:hover { color: var(--accent); }
+
+  @media (max-width: 899px) {
+    .projects-sec { min-height: auto; padding: 5rem 0; }
+    .h-track { flex-direction: column; width: 100%; padding: 0 var(--pad); }
+    .p-card { width: 100%; min-height: 280px; }
+  }
+  .lite .projects-sec, .reduce .projects-sec { min-height: auto; }
+  .lite .h-track, .reduce .h-track { flex-wrap: wrap; width: 100%; }
+
+  /* STACKED PRINCIPLES CARDS */
+  .stack { padding: 6rem var(--pad); border-top: 1px solid var(--border); }
+  .stack-head { margin-bottom: 3rem; max-width: 36ch; }
+  .stack-head p { color: var(--muted); margin-top: 0.75rem; }
+  .stack-card {
+    position: sticky;
+    top: 13vh;
+    min-height: 42svh;
+    border-radius: 24px;
+    padding: clamp(1.75rem, 4vw, 3.25rem);
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .stack-card:nth-of-type(1) { background: #140E22; }
+  .stack-card:nth-of-type(2) { background: #1C1430; }
+  .stack-card:nth-of-type(3) { background: var(--accent-deep); border-color: var(--accent); }
+  .stack-card h3 { font-size: clamp(1.85rem, 4.2vw, 3.4rem); max-width: 18ch; }
+  .stack-card p { max-width: 44ch; color: rgba(237, 231, 246, 0.85); margin-top: 1rem; font-size: 1.05rem; }
+
+  /* NUMBERS */
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    padding: 5rem var(--pad);
+    border-top: 1px solid var(--border);
+  }
+  .numbers strong { display: block; font-family: var(--display); font-size: clamp(2.6rem, 6vw, 4.8rem); font-weight: 800; line-height: 1; color: var(--accent); }
+  .numbers span { display: block; margin-top: 0.4rem; color: var(--muted); font-size: 0.92rem; }
+
+  /* CTA */
+  .cta {
+    min-height: 75svh;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: 5rem var(--pad) 7rem;
+    gap: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .cta p { color: var(--muted); max-width: 44ch; margin: 0 auto; font-size: 1.08rem; }
+  .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 0.5rem; }
+
+  footer {
+    padding: 2rem var(--pad) 6.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand-mark" href="#top" aria-label="Zehnix Home">
+    <svg viewBox="0 0 512 512" aria-hidden="true">
+      <defs>
+        <linearGradient id="z-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#6D28D9"/>
+          <stop offset="1" stop-color="#A78BFA"/>
+        </linearGradient>
+      </defs>
+      <rect width="512" height="512" rx="112" fill="#140E22" stroke="rgba(167,139,250,0.35)" stroke-width="10"/>
+      <g transform="translate(256 256) scale(0.48) translate(-500 -500)">
+        <path fill="#EDE7F6" fill-rule="evenodd" d="M135.00 215.00 L875.00 215.00 L760.00 325.00 L605.00 445.00 L435.00 565.00 L275.00 675.00 L125.00 785.00 L240.00 620.00 L685.00 290.00 L135.00 290.00 Z"/>
+        <path fill="#EDE7F6" d="M502.00 685.00 L775.00 685.00 L867.00 615.00 L594.00 615.00 Z"/>
+        <path fill="url(#z-grad)" d="M735.00 482.00 L355.00 685.00 L468.00 685.00 Z"/>
+      </g>
+    </svg>
+    <span class="brand-word">ZEHN<span class="i-accent">I</span>X</span>
+  </a>
+  <div class="status-pill">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span>Cloudflare Pages Hub</span>
+  </div>
+</header>
+
+<nav class="dock-wrap" aria-label="Primary navigation">
+  <div class="dock">
+    <a href="#top" class="active">Overview</a>
+    <a href="#craft">Craft</a>
+    <a href="#work">Ecosystem</a>
+    <a href="#principles">Standards</a>
+    <a href="#contact" class="dock-cta">Build With Me</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-glow" data-speed="0.18" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <p class="eyebrow" data-hero>Zehnix Studio • Apps • AI Lab</p>
+      <h1 class="split" data-split>Sharp tools.<br>Built to keep.</h1>
+      <p class="lead" data-hero>Offline-first web apps, browser extensions, watermarked study guides, and AI animated shorts — unified under one independent signature.</p>
+      <div class="hero-actions" data-hero>
+        <a class="btn-primary" href="#work">Explore Ecosystem</a>
+        <a class="btn-ghost" href="#contact">Request Custom Work</a>
+      </div>
+    </div>
+
+    <div class="hero-stage" data-hero aria-hidden="true">
+      <svg viewBox="0 0 1000 1000">
+        <defs>
+          <linearGradient id="hero-z-acc" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6D28D9"/>
+            <stop offset="1" stop-color="#A78BFA"/>
+          </linearGradient>
+        </defs>
+        <path class="z-part" fill="#EDE7F6" fill-rule="evenodd" d="M135.00 215.00 L875.00 215.00 L760.00 325.00 L605.00 445.00 L435.00 565.00 L275.00 675.00 L125.00 785.00 L240.00 620.00 L685.00 290.00 L135.00 290.00 Z M198.00 268.00 L332.00 268.00 L355.00 238.00 L175.00 238.00 Z"/>
+        <path class="z-part" fill="#EDE7F6" d="M502.00 685.00 L775.00 685.00 L867.00 615.00 L594.00 615.00 Z"/>
+        <path class="z-part" fill="url(#hero-z-acc)" d="M735.00 482.00 L355.00 685.00 L468.00 685.00 Z"/>
+      </svg>
+      <div class="hero-stage-tag">
+        <span>MARK: Z-CORE</span>
+        <span>REV 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement-sec">
+    <p class="statement" data-words>Every tool, document, and video carries the same standard: fast on real devices, private by default, and unmistakably Zehnix.</p>
+  </section>
+
+  <section class="story" id="craft">
+    <div class="steps">
+      <article class="step" data-title="Zehnix PDF & Web Apps" data-meta="100% Client-Side • Zero Uploads" data-desc="Files stay on your computer or phone. Built with Astro, Service Workers, and zero tracking.">
+        <span class="eyebrow">01 Web Tools</span>
+        <h3>Privacy-first utilities</h3>
+        <p>From splitting and signing PDFs on school PCs to fast offline PWAs — tools that work even when the internet drops.</p>
+      </article>
+      <article class="step" data-title="Zehnix Browser Extension" data-meta="VULMS & DigiSkills • Offline Kit" data-desc="Clean dark mode, transcript PDF exports, and zero bloatware — engineered for Pakistani students.">
+        <span class="eyebrow">02 Extensions</span>
+        <h3>Focused student workflows</h3>
+        <p>De-bloated, custom-built browser helpers that save hours of repetitive clicks without external trackers.</p>
+      </article>
+      <article class="step" data-title="AI Studio & Docs" data-meta="3D Shorts • Watermarked Guides" data-desc="Consistent visual identity across animated stories, study notes, and client deliverables.">
+        <span class="eyebrow">03 Creative & Docs</span>
+        <h3>Stories &amp; study packs</h3>
+        <p>AI-assisted 3D animated shorts and cleanly typeset vocabulary &amp; study documents stamped with the Zehnix signature.</p>
+      </article>
+    </div>
+
+    <div class="story-visual" aria-live="polite">
+      <div class="story-visual-ring" aria-hidden="true"></div>
+      <div class="story-chip-row">
+        <span id="story-index">CHAPTER 01 / 03</span>
+        <span>ZEHNIX LAB</span>
+      </div>
+      <div class="story-screen">
+        <strong id="story-card-title">Zehnix PDF &amp; Web Apps</strong>
+        <span id="story-card-meta">100% Client-Side • Zero Uploads</span>
+        <span id="story-card-desc" style="margin-top:0.6rem;color:#EDE7F6;">Files stay on your computer or phone. Built with Astro, Service Workers, and zero tracking.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-sec" id="work">
+    <div class="projects-head">
+      <div>
+        <p class="eyebrow">Expandable Registry</p>
+        <h2 class="split" data-split>The Ecosystem</h2>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter projects by category">
+        <button class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="tools" aria-pressed="false">Web Tools</button>
+        <button class="filter-btn" data-filter="extensions" aria-pressed="false">Extensions</button>
+        <button class="filter-btn" data-filter="studio" aria-pressed="false">AI &amp; Docs</button>
+      </div>
+    </div>
+
+    <div class="h-track" id="project-track"></div>
+  </section>
+
+  <section class="stack" id="principles">
+    <div class="stack-head">
+      <p class="eyebrow">How It Scales</p>
+      <h2 data-reveal>Built to grow without rewrites</h2>
+      <p data-reveal>One central registry powers the entire hub. Add a new app, doc pack, or video channel in seconds.</p>
+    </div>
+
+    <article class="stack-card">
+      <span class="eyebrow">01 • Zero Bloat</span>
+      <div>
+        <h3>Offline-first &amp; fast on mid-range phones</h3>
+        <p>Every tool is designed for real-world Pakistani connections — lightweight assets, instant loads, and no forced sign-ups.</p>
+      </div>
+    </article>
+
+    <article class="stack-card">
+      <span class="eyebrow">02 • One Signature</span>
+      <div>
+        <h3>Watermark, footer &amp; brand lockup</h3>
+        <p>Whether it is a shared Word doc, a school PC utility, or a 3D animated short, people immediately recognize who built it.</p>
+      </div>
+    </article>
+
+    <article class="stack-card">
+      <span class="eyebrow">03 • Open Expansion</span>
+      <div>
+        <h3>Add new cards from one data list</h3>
+        <p>Edit the project list in one place, push to GitHub, and Cloudflare Pages updates the live hub automatically.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="numbers" aria-label="Ecosystem Snapshot">
+    <div data-reveal><strong data-count="11">0</strong><span>PDF tools shipped offline</span></div>
+    <div data-reveal><strong data-count="100">0</strong><span>Percent client-side privacy</span></div>
+    <div data-reveal><strong data-count="4">0</strong><span>Active creative verticals</span></div>
+  </section>
+
+  <section class="cta" id="contact">
+    <p class="eyebrow" data-reveal>Custom Tools • Sites • Docs • AI Videos</p>
+    <h2 class="split" data-split>Need something built with this craft?</h2>
+    <p data-reveal>From custom web utilities and clean study documents to AI-assisted creative projects — reach out directly.</p>
+    <div class="cta-actions" data-reveal>
+      <a class="btn-primary" href="mailto:hello@zehnix.example">Start a Conversation</a>
+      <a class="btn-ghost" href="https://mipdf.pages.dev/" target="_blank" rel="noopener noreferrer">Try Zehnix PDF</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; 2026 Zehnix. Built &amp; deployed on Cloudflare Pages.</span>
+  <span>All tools &amp; resources unified under the Zehnix mark.</span>
+</footer>
+
+<script src="/projects.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+
+<script>
+(function () {
+  var track = document.getElementById('project-track');
+  var projects = window.ZEHNIX_PROJECTS || [];
+
+  function renderProjects() {
+    track.innerHTML = projects.map(function (p) {
+      var isExternal = p.url && p.url.indexOf('http') === 0;
+      var targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+      var tagsHtml = (p.tags || []).map(function (t) { return '<span>' + t + '</span>'; }).join('');
+      return (
+        '<article class="p-card" data-cat="' + p.category + '">' +
+          '<div>' +
+            '<div class="p-top">' +
+              '<span class="p-cat">' + p.categoryLabel + '</span>' +
+              '<span class="p-status" data-state="' + p.state + '">' + p.stateLabel + '</span>' +
+            '</div>' +
+            '<div class="p-body">' +
+              '<h3>' + p.title + '</h3>' +
+              '<p>' + p.description + '</p>' +
+              '<div class="p-tags">' + tagsHtml + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="p-foot">' +
+            '<a class="p-link" href="' + p.url + '"' + targetAttr + '>' + p.cta + ' &rarr;</a>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+  renderProjects();
+
+  var root = document.documentElement;
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = btn.dataset.filter;
+      filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      document.querySelectorAll('.p-card').forEach(function (card) {
+        card.hidden = (cat !== 'all' && card.dataset.cat !== cat);
+      });
+      if (typeof ScrollTrigger !== 'undefined') {
+        ScrollTrigger.refresh();
+      }
+    });
+  });
+
+  if (root.classList.contains('reduce') || root.classList.contains('lite')) return;
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof Lenis === 'undefined') {
+    root.classList.add('reduce');
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  var lenis = new Lenis();
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+  gsap.ticker.lagSmoothing(0);
+
+  function splitWords(el) {
+    var html = el.innerHTML.trim();
+    var parts = html.split(/(<br\s*\/?>|\s+)/i);
+    el.setAttribute('aria-label', el.textContent.trim());
+    el.innerHTML = parts.map(function (part) {
+      if (/^<br/i.test(part)) return '<br>';
+      if (/^\s+$/.test(part) || !part) return part;
+      return '<span class="w" aria-hidden="true"><span class="wi">' + part + '</span></span>';
+    }).join('');
+    return el.querySelectorAll('.wi');
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      var target = id === '#top' ? document.body : document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(id === '#top' ? 0 : target);
+    });
+  });
+
+  var mm = gsap.matchMedia();
+  mm.add({ desktop: '(min-width: 900px)', mobile: '(max-width: 899px)' }, function (ctx) {
+    var desktop = ctx.conditions.desktop;
+
+    gsap.timeline({ defaults: { ease: 'expo.out' } })
+      .to(splitWords(document.querySelector('.hero h1')), { y: 0, duration: 1.25, stagger: 0.07 })
+      .to('[data-hero]', { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, '-=0.8')
+      .from('.hero-stage .z-part', { opacity: 0, scale: 0.92, duration: 0.8, stagger: 0.12, ease: 'power3.out' }, '-=0.7');
+
+    document.querySelectorAll('.split[data-split]').forEach(function (el) {
+      if (el.closest('.hero')) return;
+      gsap.to(splitWords(el), {
+        y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06,
+        scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+      });
+    });
+
+    ScrollTrigger.batch('[data-reveal]', {
+      start: desktop ? 'top 88%' : 'top 92%',
+      once: true,
+      onEnter: function (els) {
+        gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, overwrite: true });
+      }
+    });
+
+    gsap.fromTo(splitWords(document.querySelector('[data-words]')), { opacity: 0.14 }, {
+      opacity: 1, ease: 'none', stagger: 0.08,
+      scrollTrigger: { trigger: '[data-words]', start: 'top 78%', end: 'bottom 42%', scrub: true }
+    });
+
+    gsap.utils.toArray('[data-speed]').forEach(function (el) {
+      var speed = parseFloat(el.dataset.speed);
+      gsap.to(el, {
+        yPercent: -speed * 100, ease: 'none',
+        scrollTrigger: { trigger: el.parentElement, start: 'top top', end: 'bottom top', scrub: true }
+      });
+    });
+
+    var cards = gsap.utils.toArray('.stack-card');
+    cards.slice(0, -1).forEach(function (card, i) {
+      gsap.to(card, {
+        scale: 0.93, opacity: 0.55, ease: 'none', transformOrigin: 'center top',
+        scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 15%', scrub: true }
+      });
+    });
+
+    gsap.utils.toArray('[data-count]').forEach(function (el) {
+      var obj = { v: 0 };
+      gsap.to(obj, {
+        v: parseFloat(el.dataset.count), duration: 1.8, ease: 'power2.out',
+        onUpdate: function () { el.textContent = Math.round(obj.v).toLocaleString(); },
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+      });
+    });
+
+    if (desktop) {
+      var steps = gsap.utils.toArray('.story .step');
+      var idxEl = document.getElementById('story-index');
+      var tEl = document.getElementById('story-card-title');
+      var mEl = document.getElementById('story-card-meta');
+      var dEl = document.getElementById('story-card-desc');
+
+      function updateVisual(i) {
+        var s = steps[i];
+        if (!s) return;
+        idxEl.textContent = 'CHAPTER 0' + (i + 1) + ' / 0' + steps.length;
+        tEl.textContent = s.dataset.title;
+        mEl.textContent = s.dataset.meta;
+        dEl.textContent = s.dataset.desc;
+      }
+
+      gsap.set(steps.slice(1), { autoAlpha: 0, y: 36 });
+      var tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: '.story',
+          start: 'top top',
+          end: '+=' + steps.length * 100 + '%',
+          pin: true,
+          scrub: true,
+          anticipatePin: 1,
+          onUpdate: function (self) {
+            var idx = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
+            updateVisual(idx);
+          }
+        }
+      });
+      steps.forEach(function (step, i) {
+        if (i === 0) return;
+        tl.to(steps[i - 1], { autoAlpha: 0, y: -36, duration: 0.5 }, i - 0.5)
+          .fromTo(step, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.5 }, i - 0.25)
+          .to('.story-visual-ring', { rotation: i * 90, duration: 1 }, i - 0.5);
+      });
+
+      var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth + 48); };
+      gsap.to(track, {
+        x: function () { return -dist(); },
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.projects-sec',
+          start: 'top top',
+          end: function () { return '+=' + Math.max(window.innerHeight, dist()); },
+          pin: true,
+          scrub: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true
+        }
+      });
+    }
+  });
+
+  gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+  document.querySelectorAll('main section[id]').forEach(function (sec) {
+    ScrollTrigger.create({
+      trigger: sec, start: 'top 50%', end: 'bottom 50%',
+      onToggle: function (self) {
+        if (!self.isActive) return;
+        document.querySelectorAll('.dock a').forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + sec.id);
+        });
+      }
+    });
+  });
+
+  document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>

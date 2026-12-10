@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 691 220" width="691" height="220">
+  <title>Zehnix Horizontal Lockup</title>
+  <defs><linearGradient id="acc" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D28D9"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
+  <rect width="691" height="220" fill="#0B0713"/>
+  <g transform="translate(132 110) scale(0.185) translate(-500 -500)">
+          <path fill="#EDE7F6" fill-rule="evenodd" d="M135.00 215.00 L875.00 215.00 L760.00 325.00 L605.00 445.00 L435.00 565.00 L275.00 675.00 L125.00 785.00 L240.00 620.00 L685.00 290.00 L135.00 290.00 Z M198.00 268.00 L332.00 268.00 L355.00 238.00 L175.00 238.00 Z"/>
+    <path fill="#EDE7F6" d="M502.00 685.00 L775.00 685.00 L867.00 615.00 L594.00 615.00 Z"/>
+    <path fill="url(#acc)" d="M735.00 482.00 L355.00 685.00 L468.00 685.00 Z"/>
+    <path fill="#C4B5FD" d="M288.00 240.00 L314.00 240.00 L284.00 266.00 L258.00 266.00 Z"/>
+        </g>
+  <g transform="translate(248 74) scale(0.72)">
+    <path id="l-Z" fill="#EDE7F6" d="M16.00 0.00 L92.00 0.00 L89.60 15.00 L24.40 85.00 L78.40 85.00 L76.00 100.00 L0.00 100.00 L2.40 85.00 L67.60 15.00 L13.60 15.00 Z"/>
+  <path id="l-E-0" fill="#EDE7F6" d="M114.00 0.00 L129.00 0.00 L113.00 100.00 L98.00 100.00 Z"/>
+  <path id="l-E-1" fill="#EDE7F6" d="M114.00 0.00 L184.00 0.00 L181.60 15.00 L111.60 15.00 Z"/>
+  <path id="l-E-2" fill="#EDE7F6" d="M107.20 42.50 L167.20 42.50 L164.80 57.50 L104.80 57.50 Z"/>
+  <path id="l-E-3" fill="#EDE7F6" d="M100.40 85.00 L170.40 85.00 L168.00 100.00 L98.00 100.00 Z"/>
+  <path id="l-H-0" fill="#EDE7F6" d="M208.00 0.00 L223.00 0.00 L207.00 100.00 L192.00 100.00 Z"/>
+  <path id="l-H-1" fill="#EDE7F6" d="M269.00 0.00 L284.00 0.00 L268.00 100.00 L253.00 100.00 Z"/>
+  <path id="l-H-2" fill="#EDE7F6" d="M215.20 42.50 L263.20 42.50 L260.80 57.50 L212.80 57.50 Z"/>
+  <path id="l-N-0" fill="#EDE7F6" d="M310.00 0.00 L325.00 0.00 L309.00 100.00 L294.00 100.00 Z"/>
+  <path id="l-N-1" fill="#EDE7F6" d="M373.00 0.00 L388.00 0.00 L372.00 100.00 L357.00 100.00 Z"/>
+  <path id="l-N-2" fill="#EDE7F6" d="M310.00 0.00 L328.00 0.00 L372.00 100.00 L354.00 100.00 Z"/>
+  <path id="l-I" fill="url(#acc)" d="M414.00 0.00 L429.00 0.00 L413.00 100.00 L398.00 100.00 Z"/>
+  <path id="l-X-1" fill="#EDE7F6" d="M452.00 0.00 L469.00 0.00 L514.00 100.00 L497.00 100.00 Z"/>
+  <path id="l-X-2" fill="#EDE7F6" d="M513.00 0.00 L530.00 0.00 L453.00 100.00 L436.00 100.00 Z"/>
+  </g>
+  
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Zehnix Icon</title>
+  <defs><linearGradient id="acc" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D28D9"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
+  <rect width="512" height="512" rx="112" fill="#0B0713"/>
+  <g transform="translate(256 256) scale(0.46) translate(-500 -500)">
+    <path fill="#EDE7F6" fill-rule="evenodd" d="M135.00 215.00 L875.00 215.00 L760.00 325.00 L605.00 445.00 L435.00 565.00 L275.00 675.00 L125.00 785.00 L240.00 620.00 L685.00 290.00 L135.00 290.00 Z"/>
+    <path fill="#EDE7F6" d="M502.00 685.00 L775.00 685.00 L867.00 615.00 L594.00 615.00 Z"/>
+    <path fill="url(#acc)" d="M735.00 482.00 L355.00 685.00 L468.00 685.00 Z"/>
+  </g>
+</svg>

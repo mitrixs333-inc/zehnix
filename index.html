@@ -8,10 +8,13 @@
 <meta property="og:title" content="Zehnix — Digital Ecosystem & Tools">
 <meta property="og:description" content="Offline-first web tools, watermarked study documents, and AI creative lab built by Zehnix.">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon-180.png">
-<meta property="og:image" content="/assets/zehnix_social_banner_1200x630.png">
+<link rel="canonical" href="https://zehnix-hub.pages.dev/">
+<meta property="og:url" content="https://zehnix-hub.pages.dev/">
+<meta property="og:image" content="https://zehnix-hub.pages.dev/assets/zehnix_social_banner_1200x630.png">
 <title>Zehnix — Digital Ecosystem &amp; Tools</title>
 
 <script>
@@ -21,9 +24,12 @@
   }
   (function () {
     var c = navigator.connection || {};
-    var lite = c.saveData || /(^|-)2g$/.test(c.effectiveType || '') ||
-      (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2;
-    if (lite) document.documentElement.classList.add('lite');
+    var lowNet = Boolean(c.saveData) || /(^|-)2g$/.test(c.effectiveType || '');
+    var lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2;
+    var lowRam = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2;
+    if (lowNet || lowCpu || lowRam) {
+      document.documentElement.classList.add('lite');
+    }
   })();
 </script>
 
@@ -122,7 +128,7 @@
   .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.18em; margin-bottom: -0.18em; }
   .wi { display: inline-block; will-change: transform; }
 
-  /* Frosted top bar prevents text collision while scrolling */
+  /* Frosted top bar */
   .topbar {
     position: fixed;
     inset: 0 0 auto 0;
@@ -131,11 +137,12 @@
     align-items: center;
     justify-content: space-between;
     padding: 0.85rem var(--pad);
-    background: rgba(11, 7, 19, 0.82);
+    background: rgba(11, 7, 19, 0.84);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(237, 231, 246, 0.07);
   }
+  .lite .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(11, 7, 19, 0.96); }
 
   .brand-mark {
     display: inline-flex;
@@ -201,6 +208,7 @@
     -webkit-backdrop-filter: blur(16px);
     max-width: 100%;
   }
+  .lite .dock { backdrop-filter: none; -webkit-backdrop-filter: none; background: #140E22; }
   .dock a {
     padding: 0.5rem 0.85rem;
     border-radius: 999px;
@@ -223,7 +231,7 @@
   }
   .dock a.dock-cta:hover { background: var(--accent); color: var(--bg); }
   @media (max-width: 420px) {
-    .dock a { padding: 0.45rem 0.68rem; font-size: 0.78rem; }
+    .dock a { padding: 0.45rem 0.65rem; font-size: 0.78rem; }
   }
 
   /* Open, breathing typography */
@@ -267,6 +275,7 @@
     background: radial-gradient(circle at 40% 40%, rgba(167, 139, 250, 0.25), rgba(109, 40, 217, 0.1) 50%, transparent 72%);
     pointer-events: none;
     z-index: 0;
+    will-change: transform;
   }
   .hero-grid-bg {
     position: absolute;
@@ -352,8 +361,8 @@
   }
 
   @media (max-width: 899px) {
-    .hero { grid-template-columns: 1fr; padding: 5.75rem var(--pad) 5.5rem; align-content: start; gap: 1.75rem; }
-    .hero-stage { width: min(60vw, 220px); justify-self: start; padding: 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 5.5rem var(--pad) 5.5rem; align-content: start; gap: 1.5rem; }
+    .hero-stage { width: min(56vw, 210px); justify-self: start; padding: 1.4rem; }
   }
 
   /* MANIFESTO WORD SCRUB */
@@ -367,21 +376,21 @@
     max-width: 26ch;
   }
 
-  /* PINNED CRAFT STORY */
+  /* PINNED CRAFT STORY (Runs on both Desktop & Mobile; static stack on .lite / .reduce) */
   .story {
     height: 100svh;
     overflow: hidden;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: clamp(2rem, 5vw, 5rem);
-    padding: 5rem var(--pad) 3rem;
+    gap: clamp(1.5rem, 5vw, 5rem);
+    padding: 5rem var(--pad) 5rem;
     border-top: 1px solid var(--border);
   }
-  .story .steps { position: relative; min-height: 16rem; }
+  .story .steps { position: relative; min-height: 15rem; }
   .story .step { position: absolute; inset: 0 auto auto 0; max-width: 40ch; }
-  .story .step h3 { font-size: clamp(1.85rem, 3.4vw, 2.9rem); margin: 0.6rem 0 1rem; }
-  .story .step p { color: var(--muted); font-size: 1.05rem; }
+  .story .step h3 { font-size: clamp(1.65rem, 3.4vw, 2.9rem); margin: 0.5rem 0 0.85rem; }
+  .story .step p { color: var(--muted); font-size: clamp(0.96rem, 1.3vw, 1.05rem); }
 
   .story-visual {
     position: relative;
@@ -391,7 +400,7 @@
     border-radius: 24px;
     background: var(--bg-elev);
     border: 1px solid var(--border-strong);
-    padding: 1.5rem;
+    padding: 1.35rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -407,50 +416,59 @@
     background: conic-gradient(from 0deg, var(--accent-deep), var(--accent), var(--teal), var(--bg-elev));
     opacity: 0.25;
     pointer-events: none;
+    will-change: transform;
   }
-  .story-chip-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); position: relative; z-index: 2; }
+  .story-chip-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); position: relative; z-index: 2; }
   .story-screen {
     position: relative;
     z-index: 2;
-    background: rgba(11, 7, 19, 0.82);
+    background: rgba(11, 7, 19, 0.85);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 1.25rem;
+    padding: 1.15rem;
   }
-  .story-screen strong { display: block; font-family: var(--display); font-size: 1.35rem; margin-bottom: 0.35rem; }
-  .story-screen span { color: var(--muted); font-size: 0.94rem; display: block; }
+  .story-screen strong { display: block; font-family: var(--display); font-size: 1.25rem; margin-bottom: 0.3rem; }
+  .story-screen span { color: var(--muted); font-size: 0.9rem; display: block; }
 
   @media (max-width: 899px) {
-    .story { height: auto; grid-template-columns: 1fr; padding: 4.5rem var(--pad); }
-    .story .steps { min-height: 0; display: grid; gap: 2.25rem; }
-    .story .step { position: static; opacity: 1 !important; transform: none !important; visibility: visible !important; }
-    .story-visual { width: 100%; aspect-ratio: auto; gap: 1.25rem; }
+    .story {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr auto;
+      align-content: center;
+      padding: 5.25rem var(--pad) 5.5rem;
+      gap: 1.25rem;
+    }
+    .story .steps { min-height: 12.5rem; align-self: end; }
+    .story-visual { width: 100%; aspect-ratio: auto; gap: 1rem; align-self: start; }
   }
+  .lite .story, .reduce .story, .no-js .story { height: auto; grid-template-columns: 1fr; padding: 4.5rem var(--pad); }
+  .lite .story .steps, .reduce .story .steps, .no-js .story .steps { min-height: 0; display: grid; gap: 2rem; }
+  .lite .story .step, .reduce .story .step, .no-js .story .step { position: static; opacity: 1 !important; transform: none !important; visibility: visible !important; }
 
-  /* EXPANDABLE PROJECTS RAIL */
+  /* EXPANDABLE PROJECTS RAIL (Horizontal on Desktop & Capable Mobile; vertical on .lite / .reduce) */
   .projects-sec {
-    min-height: 100svh;
+    height: 100svh;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 5.5rem 0 4rem;
+    padding: 5rem 0 5rem;
     border-top: 1px solid var(--border);
   }
   .projects-head {
-    padding: 0 var(--pad) 2rem;
+    padding: 0 var(--pad) 1.75rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
   .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .filter-btn {
-    padding: 0.55rem 1.05rem;
+    padding: 0.5rem 1rem;
     border-radius: 999px;
     border: 1px solid var(--border);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
     color: var(--muted);
     min-height: 44px;
@@ -463,25 +481,25 @@
     color: var(--fg);
   }
 
-  .h-track { display: flex; gap: 1.5rem; width: max-content; padding: 0 var(--pad); }
+  .h-track { display: flex; gap: 1.25rem; width: max-content; padding: 0 var(--pad); will-change: transform; }
   .p-card {
-    width: min(76vw, 430px);
+    width: min(82vw, 410px);
     flex: none;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 22px;
-    padding: 1.75rem;
+    padding: 1.65rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 350px;
+    min-height: 330px;
     transition: transform 0.25s var(--ease-out), border-color 0.25s, background 0.25s;
   }
   .p-card:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--card-hover); }
   .p-card[hidden] { display: none; }
 
-  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.4rem; }
-  .p-cat { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .p-cat { font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
   .p-status {
     display: inline-flex;
     align-items: center;
@@ -496,10 +514,10 @@
   .p-status[data-state="preview"] { color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.3); }
   .p-status[data-state="soon"] { color: var(--muted); border: 1px solid var(--border); }
 
-  .p-body h3 { margin-bottom: 0.75rem; }
-  .p-body p { color: var(--muted); font-size: 0.96rem; }
+  .p-body h3 { margin-bottom: 0.7rem; }
+  .p-body p { color: var(--muted); font-size: 0.95rem; }
 
-  .p-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.25rem; }
+  .p-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.15rem; }
   .p-tags span {
     font-family: var(--mono);
     font-size: 0.72rem;
@@ -511,8 +529,8 @@
   }
 
   .p-foot {
-    margin-top: 1.75rem;
-    padding-top: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 0.9rem;
     border-top: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
@@ -529,24 +547,28 @@
   }
   .p-link:hover { color: var(--accent); }
 
-  @media (max-width: 899px) {
-    .projects-sec { min-height: auto; padding: 4.5rem 0; }
-    .h-track { flex-direction: column; width: 100%; padding: 0 var(--pad); }
-    .p-card { width: 100%; min-height: 270px; }
+  .empty-state {
+    padding: 2rem var(--pad);
+    color: var(--muted);
+    font-size: 1rem;
   }
-  .lite .projects-sec, .reduce .projects-sec { min-height: auto; }
-  .lite .h-track, .reduce .h-track { flex-wrap: wrap; width: 100%; }
 
-  /* STACKED PRINCIPLES CARDS — opaque + explicit z-index prevents bleed-through */
+  .lite .projects-sec, .reduce .projects-sec, .no-js .projects-sec { height: auto; padding: 4.5rem 0; }
+  .lite .h-track, .reduce .h-track, .no-js .h-track { flex-wrap: wrap; width: 100%; }
+  @media (max-width: 899px) {
+    .lite .p-card, .reduce .p-card, .no-js .p-card { width: 100%; min-height: 260px; }
+  }
+
+  /* STACKED PRINCIPLES CARDS */
   .stack { padding: 5.5rem var(--pad); border-top: 1px solid var(--border); }
   .stack-head { margin-bottom: 3rem; max-width: 40ch; }
   .stack-head p { color: var(--muted); margin-top: 0.75rem; }
   .stack-card {
     position: sticky;
-    min-height: 40svh;
+    min-height: 36svh;
     border-radius: 24px;
-    padding: clamp(1.75rem, 4vw, 3.25rem);
-    margin-bottom: 2.5rem;
+    padding: clamp(1.5rem, 4vw, 3.25rem);
+    margin-bottom: 2.25rem;
     border: 1px solid var(--border-strong);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     display: flex;
@@ -554,15 +576,13 @@
     justify-content: space-between;
     overflow: hidden;
   }
-  .stack-card:nth-of-type(1) { top: 12vh; z-index: 1; background: #140E22; }
-  .stack-card:nth-of-type(2) { top: 14vh; z-index: 2; background: #1C1430; }
-  .stack-card:nth-of-type(3) { top: 16vh; z-index: 3; background: #5B21B6; border-color: var(--accent); }
-  .stack-card h3 { font-size: clamp(1.75rem, 3.8vw, 3.1rem); max-width: 20ch; }
-  .stack-card p { max-width: 46ch; color: rgba(237, 231, 246, 0.88); margin-top: 1rem; font-size: 1.05rem; }
+  .stack-card:nth-of-type(1) { top: 11vh; z-index: 1; background: #140E22; }
+  .stack-card:nth-of-type(2) { top: 13vh; z-index: 2; background: #1C1430; }
+  .stack-card:nth-of-type(3) { top: 15vh; z-index: 3; background: #5B21B6; border-color: var(--accent); }
+  .stack-card h3 { font-size: clamp(1.65rem, 3.8vw, 3.1rem); max-width: 20ch; }
+  .stack-card p { max-width: 46ch; color: rgba(237, 231, 246, 0.88); margin-top: 0.9rem; font-size: 1rem; }
 
-  @media (max-width: 899px) {
-    .stack-card { position: static; min-height: 0; margin-bottom: 1.5rem; }
-  }
+  .lite .stack-card, .reduce .stack-card { position: static; min-height: 0; margin-bottom: 1.5rem; }
 
   /* NUMBERS */
   .numbers {
@@ -705,7 +725,7 @@
       <div class="story-screen">
         <strong id="story-card-title">Zehnix PDF &amp; Web Apps</strong>
         <span id="story-card-meta">100% Client-Side • Zero Uploads</span>
-        <span id="story-card-desc" style="margin-top:0.6rem;color:#EDE7F6;">Files stay on your computer or phone. Built with Astro, Service Workers, and zero tracking.</span>
+        <span id="story-card-desc" style="margin-top:0.5rem;color:#EDE7F6;">Files stay on your computer or phone. Built with Astro, Service Workers, and zero tracking.</span>
       </div>
     </div>
   </section>
@@ -724,7 +744,8 @@
       </div>
     </div>
 
-    <div class="h-track" id="project-track"></div>
+    <div class="h-track" id="project-track" aria-live="polite"></div>
+    <p class="empty-state" id="empty-state" hidden>No items in this category yet — check back soon.</p>
   </section>
 
   <section class="stack" id="principles">
@@ -790,6 +811,7 @@
 <script>
 (function () {
   var track = document.getElementById('project-track');
+  var emptyState = document.getElementById('empty-state');
   var projects = window.ZEHNIX_PROJECTS || [];
 
   function renderProjects() {
@@ -824,16 +846,21 @@
   filterBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var cat = btn.dataset.filter;
+      var visibleCount = 0;
       filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
       document.querySelectorAll('.p-card').forEach(function (card) {
-        card.hidden = (cat !== 'all' && card.dataset.cat !== cat);
+        var hide = (cat !== 'all' && card.dataset.cat !== cat);
+        card.hidden = hide;
+        if (!hide) visibleCount++;
       });
+      emptyState.hidden = visibleCount > 0;
       if (typeof ScrollTrigger !== 'undefined') {
         ScrollTrigger.refresh();
       }
     });
   });
 
+  /* Low-end or reduced-motion devices skip heavy scroll-pinning cleanly */
   if (root.classList.contains('reduce') || root.classList.contains('lite')) return;
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof Lenis === 'undefined') {
     root.classList.add('reduce');
@@ -843,7 +870,7 @@
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
 
-  var lenis = new Lenis();
+  var lenis = new Lenis({ smoothWheel: true, touchMultiplier: 1.2 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
   gsap.ticker.lagSmoothing(0);
@@ -873,17 +900,18 @@
   var mm = gsap.matchMedia();
   mm.add({ desktop: '(min-width: 900px)', mobile: '(max-width: 899px)' }, function (ctx) {
     var desktop = ctx.conditions.desktop;
+    var stepOffset = desktop ? 36 : 24;
 
     gsap.timeline({ defaults: { ease: 'expo.out' } })
-      .to(splitWords(document.querySelector('.hero h1')), { y: 0, duration: 1.25, stagger: 0.07 })
-      .to('[data-hero]', { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, '-=0.8')
-      .from('.hero-stage .z-part', { opacity: 0, scale: 0.92, duration: 0.8, stagger: 0.12, ease: 'power3.out' }, '-=0.7');
+      .to(splitWords(document.querySelector('.hero h1')), { y: 0, duration: 1.2, stagger: 0.07 })
+      .to('[data-hero]', { opacity: 1, y: 0, duration: 0.85, stagger: 0.1, ease: 'power3.out' }, '-=0.75')
+      .from('.hero-stage .z-part', { opacity: 0, scale: 0.92, duration: 0.75, stagger: 0.12, ease: 'power3.out' }, '-=0.65');
 
     document.querySelectorAll('.split[data-split]').forEach(function (el) {
       if (el.closest('.hero')) return;
       gsap.to(splitWords(el), {
-        y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06,
-        scrollTrigger: { trigger: el, start: 'top 86%', once: true }
+        y: 0, duration: 1.05, ease: 'expo.out', stagger: 0.06,
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
       });
     });
 
@@ -891,85 +919,86 @@
       start: desktop ? 'top 88%' : 'top 92%',
       once: true,
       onEnter: function (els) {
-        gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, overwrite: true });
+        gsap.to(els, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out', stagger: 0.1, overwrite: true });
       }
     });
 
     gsap.fromTo(splitWords(document.querySelector('[data-words]')), { opacity: 0.14 }, {
       opacity: 1, ease: 'none', stagger: 0.08,
-      scrollTrigger: { trigger: '[data-words]', start: 'top 78%', end: 'bottom 42%', scrub: true }
+      scrollTrigger: { trigger: '[data-words]', start: 'top 80%', end: 'bottom 42%', scrub: true }
     });
 
     gsap.utils.toArray('[data-speed]').forEach(function (el) {
-      var speed = parseFloat(el.dataset.speed);
+      var speed = parseFloat(el.dataset.speed) * (desktop ? 1 : 0.5);
       gsap.to(el, {
         yPercent: -speed * 100, ease: 'none',
         scrollTrigger: { trigger: el.parentElement, start: 'top top', end: 'bottom top', scrub: true }
       });
     });
 
-    if (desktop) {
-      var cards = gsap.utils.toArray('.stack-card');
-      cards.slice(0, -1).forEach(function (card, i) {
-        gsap.to(card, {
-          scale: 0.95, ease: 'none', transformOrigin: 'center top',
-          scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 16%', scrub: true }
-        });
+    /* Stacked cards depth on both desktop & capable mobile */
+    var cards = gsap.utils.toArray('.stack-card');
+    cards.slice(0, -1).forEach(function (card, i) {
+      gsap.to(card, {
+        scale: desktop ? 0.95 : 0.96, ease: 'none', transformOrigin: 'center top',
+        scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 16%', scrub: true }
       });
+    });
 
-      var steps = gsap.utils.toArray('.story .step');
-      var idxEl = document.getElementById('story-index');
-      var tEl = document.getElementById('story-card-title');
-      var mEl = document.getElementById('story-card-meta');
-      var dEl = document.getElementById('story-card-desc');
+    /* Pinned Craft story on both desktop & capable mobile */
+    var steps = gsap.utils.toArray('.story .step');
+    var idxEl = document.getElementById('story-index');
+    var tEl = document.getElementById('story-card-title');
+    var mEl = document.getElementById('story-card-meta');
+    var dEl = document.getElementById('story-card-desc');
 
-      function updateVisual(i) {
-        var s = steps[i];
-        if (!s) return;
-        idxEl.textContent = 'CHAPTER 0' + (i + 1) + ' / 0' + steps.length;
-        tEl.textContent = s.dataset.title;
-        mEl.textContent = s.dataset.meta;
-        dEl.textContent = s.dataset.desc;
-      }
-
-      gsap.set(steps.slice(1), { autoAlpha: 0, y: 36 });
-      var tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: '.story',
-          start: 'top top',
-          end: '+=' + steps.length * 100 + '%',
-          pin: true,
-          scrub: true,
-          anticipatePin: 1,
-          onUpdate: function (self) {
-            var idx = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
-            updateVisual(idx);
-          }
-        }
-      });
-      steps.forEach(function (step, i) {
-        if (i === 0) return;
-        tl.to(steps[i - 1], { autoAlpha: 0, y: -36, duration: 0.5 }, i - 0.5)
-          .fromTo(step, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.5 }, i - 0.25)
-          .to('.story-visual-ring', { rotation: i * 90, duration: 1 }, i - 0.5);
-      });
-
-      var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth + 48); };
-      gsap.to(track, {
-        x: function () { return -dist(); },
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.projects-sec',
-          start: 'top top',
-          end: function () { return '+=' + Math.max(window.innerHeight, dist()); },
-          pin: true,
-          scrub: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true
-        }
-      });
+    function updateVisual(i) {
+      var s = steps[i];
+      if (!s) return;
+      idxEl.textContent = 'CHAPTER 0' + (i + 1) + ' / 0' + steps.length;
+      tEl.textContent = s.dataset.title;
+      mEl.textContent = s.dataset.meta;
+      dEl.textContent = s.dataset.desc;
     }
+
+    gsap.set(steps.slice(1), { autoAlpha: 0, y: stepOffset });
+    var tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.story',
+        start: 'top top',
+        end: '+=' + steps.length * (desktop ? 100 : 85) + '%',
+        pin: true,
+        scrub: true,
+        anticipatePin: 1,
+        onUpdate: function (self) {
+          var idx = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
+          updateVisual(idx);
+        }
+      }
+    });
+    steps.forEach(function (step, i) {
+      if (i === 0) return;
+      tl.to(steps[i - 1], { autoAlpha: 0, y: -stepOffset, duration: 0.5 }, i - 0.5)
+        .fromTo(step, { autoAlpha: 0, y: stepOffset }, { autoAlpha: 1, y: 0, duration: 0.5 }, i - 0.25)
+        .to('.story-visual-ring', { rotation: i * 90, duration: 1 }, i - 0.5);
+    });
+
+    /* Horizontal Ecosystem rail on both desktop & capable mobile */
+    var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth + (desktop ? 48 : 24)); };
+    gsap.to(track, {
+      x: function () { return -dist(); },
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.projects-sec',
+        start: 'top top',
+        end: function () { return '+=' + Math.max(window.innerHeight * 0.85, dist()); },
+        pin: true,
+        scrub: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true
+      }
+    });
 
     gsap.utils.toArray('[data-count]').forEach(function (el) {
       var obj = { v: 0 };

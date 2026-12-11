@@ -34,8 +34,8 @@ window.ZEHNIX_PROJECTS = [
     stateLabel: "Active",
     description: "Cleanly formatted vocabulary sheets, notes, and exam prep PDFs carrying the Zehnix watermark and footer.",
     tags: ["Watermarked Docs", "Education"],
-    url: "#contact",
-    cta: "Get Resources"
+    url: "https://wa.me/923196893823?text=Salam%20Zehnix%2C%20I%20want%20study%20and%20word%20packs.",
+    cta: "Request Packs"
   },
   {
     title: "Zehnix AI Studio",
@@ -45,7 +45,7 @@ window.ZEHNIX_PROJECTS = [
     stateLabel: "In Lab",
     description: "AI-generated visual stories, short-form videos, and branded media experiments carrying the Zehnix corner mark.",
     tags: ["AI Video", "Creative Lab"],
-    url: "#contact",
-    cta: "See Updates"
+    url: "https://wa.me/923196893823?text=Salam%20Zehnix%2C%20tell%20me%20about%20AI%20Studio.",
+    cta: "Inquire"
   }
 ];

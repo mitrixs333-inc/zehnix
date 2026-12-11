@@ -49,6 +49,7 @@
     --accent: #A78BFA;
     --accent-deep: #6D28D9;
     --teal: #14B8A6;
+    --wa: #25D366;
     --amber: #F59E0B;
     --border: rgba(237, 231, 246, 0.1);
     --border-strong: rgba(167, 139, 250, 0.32);
@@ -99,6 +100,7 @@
   }
   .skip-link:focus { top: 1rem; }
 
+  /* Grain only on desktop fine-pointer devices to keep mobile 60fps */
   .grain {
     position: fixed;
     inset: 0;
@@ -107,6 +109,7 @@
     opacity: 0.03;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
+  @media (hover: none), (pointer: coarse) { .grain { display: none; } }
   .lite .grain, .reduce .grain { display: none; }
 
   .progress {
@@ -118,17 +121,18 @@
     transform-origin: left;
     z-index: 100;
     pointer-events: none;
+    will-change: transform;
   }
 
   .js:not(.reduce):not(.lite) [data-reveal],
-  .js:not(.reduce):not(.lite) [data-hero] { opacity: 0; transform: translateY(28px); }
-  .js:not(.reduce):not(.lite) .split .wi { transform: translateY(115%); }
+  .js:not(.reduce):not(.lite) [data-hero] { opacity: 0; transform: translate3d(0, 26px, 0); }
+  .js:not(.reduce):not(.lite) .split .wi { transform: translate3d(0, 115%, 0); }
   .js:not(.reduce):not(.lite) .story .step:not(:first-child) { opacity: 0; }
 
   .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.18em; margin-bottom: -0.18em; }
   .wi { display: inline-block; will-change: transform; }
 
-  /* Frosted top bar */
+  /* Top bar: blur only on desktop fine-pointer, solid fast fill on touch devices */
   .topbar {
     position: fixed;
     inset: 0 0 auto 0;
@@ -137,12 +141,16 @@
     align-items: center;
     justify-content: space-between;
     padding: 0.85rem var(--pad);
-    background: rgba(11, 7, 19, 0.84);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgba(11, 7, 19, 0.94);
     border-bottom: 1px solid rgba(237, 231, 246, 0.07);
   }
-  .lite .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(11, 7, 19, 0.96); }
+  @media (hover: hover) and (pointer: fine) {
+    .topbar {
+      background: rgba(11, 7, 19, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  }
 
   .brand-mark {
     display: inline-flex;
@@ -166,7 +174,7 @@
     gap: 0.5rem;
     padding: 0.42rem 0.85rem;
     border-radius: 999px;
-    background: rgba(24, 17, 41, 0.9);
+    background: rgba(24, 17, 41, 0.95);
     border: 1px solid var(--border);
     font-family: var(--mono);
     font-size: 0.74rem;
@@ -201,14 +209,18 @@
     gap: 0.2rem;
     padding: 0.32rem;
     border-radius: 999px;
-    background: rgba(20, 14, 34, 0.92);
+    background: rgba(20, 14, 34, 0.96);
     border: 1px solid var(--border-strong);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     max-width: 100%;
   }
-  .lite .dock { backdrop-filter: none; -webkit-backdrop-filter: none; background: #140E22; }
+  @media (hover: hover) and (pointer: fine) {
+    .dock {
+      background: rgba(20, 14, 34, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  }
   .dock a {
     padding: 0.5rem 0.85rem;
     border-radius: 999px;
@@ -234,7 +246,7 @@
     .dock a { padding: 0.45rem 0.65rem; font-size: 0.78rem; }
   }
 
-  /* Open, breathing typography */
+  /* Typography */
   h1, h2, h3 {
     font-family: var(--display);
     font-weight: 800;
@@ -317,6 +329,22 @@
   .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
   .btn-primary:active { transform: scale(0.97); }
 
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--wa);
+    color: #061A0E;
+    padding: 0.88rem 1.65rem;
+    border-radius: 999px;
+    font-weight: 700;
+    min-height: 48px;
+    transition: transform 0.16s var(--ease-out), filter 0.2s;
+  }
+  .btn-wa:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  .btn-wa:active { transform: scale(0.97); }
+  .btn-wa svg { width: 20px; height: 20px; flex-shrink: 0; }
+
   .btn-ghost {
     display: inline-flex;
     align-items: center;
@@ -376,7 +404,7 @@
     max-width: 26ch;
   }
 
-  /* PINNED CRAFT STORY (Runs on both Desktop & Mobile; static stack on .lite / .reduce) */
+  /* PINNED CRAFT STORY */
   .story {
     height: 100svh;
     overflow: hidden;
@@ -388,7 +416,7 @@
     border-top: 1px solid var(--border);
   }
   .story .steps { position: relative; min-height: 15rem; }
-  .story .step { position: absolute; inset: 0 auto auto 0; max-width: 40ch; }
+  .story .step { position: absolute; inset: 0 auto auto 0; max-width: 40ch; will-change: transform, opacity; }
   .story .step h3 { font-size: clamp(1.65rem, 3.4vw, 2.9rem); margin: 0.5rem 0 0.85rem; }
   .story .step p { color: var(--muted); font-size: clamp(0.96rem, 1.3vw, 1.05rem); }
 
@@ -422,7 +450,7 @@
   .story-screen {
     position: relative;
     z-index: 2;
-    background: rgba(11, 7, 19, 0.85);
+    background: rgba(11, 7, 19, 0.88);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 1.15rem;
@@ -445,7 +473,7 @@
   .lite .story .steps, .reduce .story .steps, .no-js .story .steps { min-height: 0; display: grid; gap: 2rem; }
   .lite .story .step, .reduce .story .step, .no-js .story .step { position: static; opacity: 1 !important; transform: none !important; visibility: visible !important; }
 
-  /* EXPANDABLE PROJECTS RAIL (Horizontal on Desktop & Capable Mobile; vertical on .lite / .reduce) */
+  /* EXPANDABLE PROJECTS RAIL */
   .projects-sec {
     height: 100svh;
     overflow: hidden;
@@ -547,11 +575,7 @@
   }
   .p-link:hover { color: var(--accent); }
 
-  .empty-state {
-    padding: 2rem var(--pad);
-    color: var(--muted);
-    font-size: 1rem;
-  }
+  .empty-state { padding: 2rem var(--pad); color: var(--muted); font-size: 1rem; }
 
   .lite .projects-sec, .reduce .projects-sec, .no-js .projects-sec { height: auto; padding: 4.5rem 0; }
   .lite .h-track, .reduce .h-track, .no-js .h-track { flex-wrap: wrap; width: 100%; }
@@ -575,6 +599,7 @@
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
+    will-change: transform;
   }
   .stack-card:nth-of-type(1) { top: 11vh; z-index: 1; background: #140E22; }
   .stack-card:nth-of-type(2) { top: 13vh; z-index: 2; background: #1C1430; }
@@ -614,10 +639,13 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: 1rem;
     color: var(--muted);
     font-size: 0.86rem;
   }
+  footer a { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+  footer a:hover { color: var(--wa); }
 </style>
 </head>
 <body>
@@ -655,7 +683,7 @@
     <a href="#craft">Craft</a>
     <a href="#work">Work</a>
     <a href="#principles">Rules</a>
-    <a href="#contact" class="dock-cta">Contact</a>
+    <a href="#contact" class="dock-cta">WhatsApp</a>
   </div>
 </nav>
 
@@ -670,7 +698,7 @@
       <p class="lead" data-hero>Offline-first web apps, watermarked study guides, and AI creative projects — unified under one independent signature.</p>
       <div class="hero-actions" data-hero>
         <a class="btn-primary" href="#work">Explore Ecosystem</a>
-        <a class="btn-ghost" href="#contact">Request Custom Work</a>
+        <a class="btn-ghost" href="https://wa.me/923196893823?text=Salam%20Zehnix%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp Me</a>
       </div>
     </div>
 
@@ -789,9 +817,12 @@
   <section class="cta" id="contact">
     <p class="eyebrow" data-reveal>Apps • Tools • Docs • AI Lab</p>
     <h2 class="split" data-split>Need something built with this craft?</h2>
-    <p data-reveal>From custom web utilities and clean study documents to AI-assisted creative projects — reach out directly.</p>
+    <p data-reveal>Custom web tools, clean watermarked documents, or AI-assisted creative work — message directly on WhatsApp.</p>
     <div class="cta-actions" data-reveal>
-      <a class="btn-primary" href="mailto:hello@zehnix.example">Start a Conversation</a>
+      <a class="btn-wa" href="https://wa.me/923196893823?text=Salam%20Zehnix%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.31h.01c5.52 0 10.02-4.5 10.02-10.02A9.97 9.97 0 0 0 12.03 2Zm5.84 14.23c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.02 2.13 1.34 2.43 1.49.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.23.57.35.08.13.08.73-.17 1.43Z"/></svg>
+        <span>Chat on WhatsApp</span>
+      </a>
       <a class="btn-ghost" href="https://mipdf.pages.dev/" target="_blank" rel="noopener noreferrer">Try Zehnix PDF</a>
     </div>
   </section>
@@ -799,7 +830,7 @@
 
 <footer>
   <span>&copy; 2026 Zehnix. Built &amp; deployed on Cloudflare Pages.</span>
-  <span>All tools &amp; resources unified under the Zehnix mark.</span>
+  <span>Direct contact: <a href="https://wa.me/923196893823" target="_blank" rel="noopener noreferrer">WhatsApp +92 319 6893823</a></span>
 </footer>
 
 <script src="/projects.js"></script>
@@ -860,20 +891,25 @@
     });
   });
 
-  /* Low-end or reduced-motion devices skip heavy scroll-pinning cleanly */
   if (root.classList.contains('reduce') || root.classList.contains('lite')) return;
-  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof Lenis === 'undefined') {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
     root.classList.add('reduce');
     return;
   }
 
   gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({ force3D: true });
   ScrollTrigger.config({ ignoreMobileResize: true });
 
-  var lenis = new Lenis({ smoothWheel: true, touchMultiplier: 1.2 });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
-  gsap.ticker.lagSmoothing(0);
+  /* Mount Lenis ONLY on fine-pointer desktop; keep native 60fps compositor scroll on touchscreens */
+  var hasFinePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var lenis = null;
+  if (hasFinePointer && typeof Lenis !== 'undefined') {
+    lenis = new Lenis({ duration: 1.05, smoothWheel: true, syncTouch: false });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
 
   function splitWords(el) {
     var html = el.innerHTML.trim();
@@ -893,7 +929,14 @@
       var target = id === '#top' ? document.body : document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(id === '#top' ? 0 : target);
+      if (lenis) {
+        lenis.scrollTo(id === '#top' ? 0 : target);
+      } else {
+        window.scrollTo({
+          top: id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY - 64,
+          behavior: 'smooth'
+        });
+      }
     });
   });
 
@@ -901,16 +944,18 @@
   mm.add({ desktop: '(min-width: 900px)', mobile: '(max-width: 899px)' }, function (ctx) {
     var desktop = ctx.conditions.desktop;
     var stepOffset = desktop ? 36 : 24;
+    /* Smooth scrub: direct lock when Lenis smooths desktop; gentle 0.35s GPU glide on native touch scroll */
+    var smoothScrub = lenis ? true : 0.35;
 
     gsap.timeline({ defaults: { ease: 'expo.out' } })
-      .to(splitWords(document.querySelector('.hero h1')), { y: 0, duration: 1.2, stagger: 0.07 })
-      .to('[data-hero]', { opacity: 1, y: 0, duration: 0.85, stagger: 0.1, ease: 'power3.out' }, '-=0.75')
-      .from('.hero-stage .z-part', { opacity: 0, scale: 0.92, duration: 0.75, stagger: 0.12, ease: 'power3.out' }, '-=0.65');
+      .to(splitWords(document.querySelector('.hero h1')), { y: 0, duration: 1.15, stagger: 0.06 })
+      .to('[data-hero]', { opacity: 1, y: 0, duration: 0.85, stagger: 0.09, ease: 'power3.out' }, '-=0.75')
+      .from('.hero-stage .z-part', { opacity: 0, scale: 0.92, duration: 0.75, stagger: 0.1, ease: 'power3.out' }, '-=0.65');
 
     document.querySelectorAll('.split[data-split]').forEach(function (el) {
       if (el.closest('.hero')) return;
       gsap.to(splitWords(el), {
-        y: 0, duration: 1.05, ease: 'expo.out', stagger: 0.06,
+        y: 0, duration: 1.0, ease: 'expo.out', stagger: 0.05,
         scrollTrigger: { trigger: el, start: 'top 88%', once: true }
       });
     });
@@ -919,33 +964,31 @@
       start: desktop ? 'top 88%' : 'top 92%',
       once: true,
       onEnter: function (els) {
-        gsap.to(els, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out', stagger: 0.1, overwrite: true });
+        gsap.to(els, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.09, overwrite: true });
       }
     });
 
     gsap.fromTo(splitWords(document.querySelector('[data-words]')), { opacity: 0.14 }, {
       opacity: 1, ease: 'none', stagger: 0.08,
-      scrollTrigger: { trigger: '[data-words]', start: 'top 80%', end: 'bottom 42%', scrub: true }
+      scrollTrigger: { trigger: '[data-words]', start: 'top 80%', end: 'bottom 42%', scrub: smoothScrub }
     });
 
     gsap.utils.toArray('[data-speed]').forEach(function (el) {
       var speed = parseFloat(el.dataset.speed) * (desktop ? 1 : 0.5);
       gsap.to(el, {
         yPercent: -speed * 100, ease: 'none',
-        scrollTrigger: { trigger: el.parentElement, start: 'top top', end: 'bottom top', scrub: true }
+        scrollTrigger: { trigger: el.parentElement, start: 'top top', end: 'bottom top', scrub: smoothScrub }
       });
     });
 
-    /* Stacked cards depth on both desktop & capable mobile */
     var cards = gsap.utils.toArray('.stack-card');
     cards.slice(0, -1).forEach(function (card, i) {
       gsap.to(card, {
         scale: desktop ? 0.95 : 0.96, ease: 'none', transformOrigin: 'center top',
-        scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 16%', scrub: true }
+        scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 16%', scrub: smoothScrub }
       });
     });
 
-    /* Pinned Craft story on both desktop & capable mobile */
     var steps = gsap.utils.toArray('.story .step');
     var idxEl = document.getElementById('story-index');
     var tEl = document.getElementById('story-card-title');
@@ -969,7 +1012,7 @@
         start: 'top top',
         end: '+=' + steps.length * (desktop ? 100 : 85) + '%',
         pin: true,
-        scrub: true,
+        scrub: smoothScrub,
         anticipatePin: 1,
         onUpdate: function (self) {
           var idx = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
@@ -984,7 +1027,6 @@
         .to('.story-visual-ring', { rotation: i * 90, duration: 1 }, i - 0.5);
     });
 
-    /* Horizontal Ecosystem rail on both desktop & capable mobile */
     var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth + (desktop ? 48 : 24)); };
     gsap.to(track, {
       x: function () { return -dist(); },
@@ -994,7 +1036,7 @@
         start: 'top top',
         end: function () { return '+=' + Math.max(window.innerHeight * 0.85, dist()); },
         pin: true,
-        scrub: true,
+        scrub: smoothScrub,
         anticipatePin: 1,
         invalidateOnRefresh: true
       }
@@ -1003,7 +1045,7 @@
     gsap.utils.toArray('[data-count]').forEach(function (el) {
       var obj = { v: 0 };
       gsap.to(obj, {
-        v: parseFloat(el.dataset.count), duration: 1.8, ease: 'power2.out',
+        v: parseFloat(el.dataset.count), duration: 1.6, ease: 'power2.out',
         onUpdate: function () { el.textContent = Math.round(obj.v).toLocaleString(); },
         scrollTrigger: { trigger: el, start: 'top 90%', once: true }
       });

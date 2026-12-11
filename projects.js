@@ -1,51 +1,27 @@
 /* ==========================================================================
-   EXPANDABLE PROJECT REGISTRY
-   Categories: "tools" | "docs" | "studio"
-   States: "live" | "preview" | "soon"
+   ZEHNIX PROJECT REGISTRY
    ========================================================================== */
 window.ZEHNIX_PROJECTS = [
   {
-    title: "MiPDF (Zehnix PDF)",
+    title: "Zehnix PDF",
     category: "tools",
-    categoryLabel: "Web Tool • PWA",
+    categoryLabel: "Web Tool • Offline PWA",
     state: "live",
-    stateLabel: "Live",
-    description: "Offline-first PDF suite — split, merge, compress, sign, and watermark documents right in the browser without uploading files.",
-    tags: ["Astro 5", "Offline PWA", "Zero Uploads"],
-    url: "https://mipdf.pages.dev/",
-    cta: "Launch Tool"
+    stateLabel: "Live • 14 Tools",
+    description: "Split, merge, compress, sign, redact, crop, unlock, and watermark PDFs locally in your browser — zero uploads, zero ads.",
+    tags: ["14 PDF Tools", "Offline PWA", "Zero Uploads"],
+    url: "https://zehnix-pdf.pages.dev/",
+    cta: "Open Zehnix PDF"
   },
   {
-    title: "MiPDF Next (Preview)",
-    category: "tools",
-    categoryLabel: "Web Tool • Lab",
-    state: "preview",
-    stateLabel: "Preview",
-    description: "Testing updated branding, icon system, and Zehnix transition before merging into the main production branch.",
-    tags: ["Cloudflare Preview", "UI Refresh"],
-    url: "https://preview-improvements.mipdf.pages.dev/",
-    cta: "View Preview"
-  },
-  {
-    title: "Zehnix Study & Word Packs",
-    category: "docs",
-    categoryLabel: "Docs & Resources",
-    state: "live",
-    stateLabel: "Active",
-    description: "Cleanly formatted vocabulary sheets, notes, and exam prep PDFs carrying the Zehnix watermark and footer.",
-    tags: ["Watermarked Docs", "Education"],
-    url: "https://wa.me/923196893823?text=Salam%20Zehnix%2C%20I%20want%20study%20and%20word%20packs.",
-    cta: "Request Packs"
-  },
-  {
-    title: "Zehnix AI Studio",
-    category: "studio",
-    categoryLabel: "AI Video & Visuals",
-    state: "preview",
-    stateLabel: "In Lab",
-    description: "AI-generated visual stories, short-form videos, and branded media experiments carrying the Zehnix corner mark.",
-    tags: ["AI Video", "Creative Lab"],
-    url: "https://wa.me/923196893823?text=Salam%20Zehnix%2C%20tell%20me%20about%20AI%20Studio.",
-    cta: "Inquire"
+    title: "More Tools in the Lab",
+    category: "soon",
+    categoryLabel: "Upcoming Release",
+    state: "soon",
+    stateLabel: "Coming Soon",
+    description: "New offline utilities, study resources, and creative experiments are currently in development and will land here as they ship.",
+    tags: ["In Development", "Zehnix Lab"],
+    url: "",
+    cta: "Coming Soon"
   }
 ];

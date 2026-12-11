@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0713">
-<meta name="description" content="Zehnix — Offline-first web tools, watermarked study documents, and AI creative lab.">
+<meta name="description" content="Zehnix — Offline-first web tools, Zehnix PDF, and custom digital builds.">
 <meta property="og:title" content="Zehnix — Digital Ecosystem & Tools">
-<meta property="og:description" content="Offline-first web tools, watermarked study documents, and AI creative lab built by Zehnix.">
+<meta property="og:description" content="Offline-first web tools, Zehnix PDF, and custom digital builds by Zehnix.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -100,7 +100,20 @@
   }
   .skip-link:focus { top: 1rem; }
 
-  /* Grain only on desktop fine-pointer devices to keep mobile 60fps */
+  /* Transition curtain for instant smooth section switching */
+  .page-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity;
+  }
+  .page-veil svg { width: 52px; height: 52px; opacity: 0.9; }
+
   .grain {
     position: fixed;
     inset: 0;
@@ -132,7 +145,7 @@
   .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.18em; margin-bottom: -0.18em; }
   .wi { display: inline-block; will-change: transform; }
 
-  /* Top bar: blur only on desktop fine-pointer, solid fast fill on touch devices */
+  /* Top bar */
   .topbar {
     position: fixed;
     inset: 0 0 auto 0;
@@ -189,7 +202,7 @@
   }
   @media (max-width: 480px) {
     .status-pill span:last-child { display: none; }
-    .status-pill::after { content: "Live"; }
+    .status-pill::after { content: "Online"; }
   }
 
   /* Bottom floating command dock */
@@ -511,7 +524,7 @@
 
   .h-track { display: flex; gap: 1.25rem; width: max-content; padding: 0 var(--pad); will-change: transform; }
   .p-card {
-    width: min(82vw, 410px);
+    width: min(82vw, 420px);
     flex: none;
     background: var(--card);
     border: 1px solid var(--border);
@@ -520,7 +533,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 330px;
+    min-height: 320px;
     transition: transform 0.25s var(--ease-out), border-color 0.25s, background 0.25s;
   }
   .p-card:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--card-hover); }
@@ -539,7 +552,6 @@
     background: rgba(255, 255, 255, 0.05);
   }
   .p-status[data-state="live"] { color: var(--teal); border: 1px solid rgba(20, 184, 166, 0.3); }
-  .p-status[data-state="preview"] { color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.3); }
   .p-status[data-state="soon"] { color: var(--muted); border: 1px solid var(--border); }
 
   .p-body h3 { margin-bottom: 0.7rem; }
@@ -574,16 +586,17 @@
     min-height: 44px;
   }
   .p-link:hover { color: var(--accent); }
+  .p-muted-note { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
 
   .empty-state { padding: 2rem var(--pad); color: var(--muted); font-size: 1rem; }
 
   .lite .projects-sec, .reduce .projects-sec, .no-js .projects-sec { height: auto; padding: 4.5rem 0; }
   .lite .h-track, .reduce .h-track, .no-js .h-track { flex-wrap: wrap; width: 100%; }
   @media (max-width: 899px) {
-    .lite .p-card, .reduce .p-card, .no-js .p-card { width: 100%; min-height: 260px; }
+    .lite .p-card, .reduce .p-card, .no-js .p-card { width: 100%; min-height: 250px; }
   }
 
-  /* STACKED PRINCIPLES CARDS */
+  /* STACKED STANDARDS CARDS */
   .stack { padding: 5.5rem var(--pad); border-top: 1px solid var(--border); }
   .stack-head { margin-bottom: 3rem; max-width: 40ch; }
   .stack-head p { color: var(--muted); margin-top: 0.75rem; }
@@ -653,6 +666,23 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
 
+<!-- Instant section switch veil -->
+<div class="page-veil" aria-hidden="true">
+  <svg viewBox="0 0 512 512">
+    <defs>
+      <linearGradient id="veil-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6D28D9"/>
+        <stop offset="1" stop-color="#A78BFA"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(256 256) scale(0.6) translate(-500 -500)">
+      <path fill="#EDE7F6" fill-rule="evenodd" d="M135.00 215.00 L875.00 215.00 L760.00 325.00 L605.00 445.00 L435.00 565.00 L275.00 675.00 L125.00 785.00 L240.00 620.00 L685.00 290.00 L135.00 290.00 Z"/>
+      <path fill="#EDE7F6" d="M502.00 685.00 L775.00 685.00 L867.00 615.00 L594.00 615.00 Z"/>
+      <path fill="url(#veil-grad)" d="M735.00 482.00 L355.00 685.00 L468.00 685.00 Z"/>
+    </g>
+  </svg>
+</div>
+
 <header class="topbar">
   <a class="brand-mark" href="#top" aria-label="Zehnix Home">
     <svg viewBox="0 0 512 512" aria-hidden="true">
@@ -673,7 +703,7 @@
   </a>
   <div class="status-pill">
     <span class="status-dot" aria-hidden="true"></span>
-    <span>Cloudflare Pages Hub</span>
+    <span>Zehnix Hub • Live</span>
   </div>
 </header>
 
@@ -681,9 +711,9 @@
   <div class="dock">
     <a href="#top" class="active">Home</a>
     <a href="#craft">Craft</a>
-    <a href="#work">Work</a>
-    <a href="#principles">Rules</a>
-    <a href="#contact" class="dock-cta">WhatsApp</a>
+    <a href="#work">Tools</a>
+    <a href="#standards">Standards</a>
+    <a href="#contact" class="dock-cta">Contact</a>
   </div>
 </nav>
 
@@ -693,12 +723,12 @@
     <div class="hero-glow" data-speed="0.18" aria-hidden="true"></div>
 
     <div class="hero-copy">
-      <p class="eyebrow" data-hero>Zehnix Studio • Apps • AI Lab</p>
+      <p class="eyebrow" data-hero>Zehnix • Independent Digital Lab</p>
       <h1 class="split" data-split>Sharp tools.<br>Built to keep.</h1>
-      <p class="lead" data-hero>Offline-first web apps, watermarked study guides, and AI creative projects — unified under one independent signature.</p>
+      <p class="lead" data-hero>Offline-first web apps and practical digital utilities — engineered to run fast on your own device with zero bloat.</p>
       <div class="hero-actions" data-hero>
-        <a class="btn-primary" href="#work">Explore Ecosystem</a>
-        <a class="btn-ghost" href="https://wa.me/923196893823?text=Salam%20Zehnix%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp Me</a>
+        <a class="btn-primary" href="#work">Explore Tools</a>
+        <a class="btn-ghost" href="https://wa.me/923196893823?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%0AI%20saw%20the%20Zehnix%20Hub%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp Me</a>
       </div>
     </div>
 
@@ -716,31 +746,31 @@
       </svg>
       <div class="hero-stage-tag">
         <span>MARK: Z-CORE</span>
-        <span>REV 2026</span>
+        <span>EST. 2026</span>
       </div>
     </div>
   </section>
 
   <section class="statement-sec">
-    <p class="statement" data-words>Every tool, document, and video carries the same standard: fast on real devices, private by default, and unmistakably Zehnix.</p>
+    <p class="statement" data-words>Every tool built under Zehnix follows one rule: fast on real devices, private by default, and genuinely useful.</p>
   </section>
 
   <section class="story" id="craft">
     <div class="steps">
-      <article class="step" data-title="Zehnix PDF &amp; Web Apps" data-meta="100% Client-Side • Zero Uploads" data-desc="Files stay on your computer or phone. Built with Astro, Service Workers, and zero tracking.">
-        <span class="eyebrow">01 Web Tools</span>
-        <h3>Privacy-first utilities</h3>
-        <p>From splitting and signing PDFs on school PCs to fast offline PWAs — tools that work even when the internet drops.</p>
+      <article class="step" data-title="Zehnix PDF" data-meta="14 Offline Tools • Zero Uploads" data-desc="Split, merge, compress, sign, redact, crop, and watermark PDFs right in your browser tab.">
+        <span class="eyebrow">01 Web Utilities</span>
+        <h3>Privacy-first tools</h3>
+        <p>Your documents stay on your computer or phone. Built with Astro and Service Workers — zero servers, zero tracking.</p>
       </article>
-      <article class="step" data-title="Study &amp; Word Packs" data-meta="Watermarked Docs • Clean Typesetting" data-desc="Vocabulary sheets, notes, and printable PDFs stamped cleanly with the Zehnix signature.">
-        <span class="eyebrow">02 Docs &amp; Resources</span>
-        <h3>Clean study deliverables</h3>
-        <p>Thoughtfully structured word-meaning guides and printable handouts that carry a consistent, recognizable mark.</p>
+      <article class="step" data-title="Offline PWA Ready" data-meta="Install Once • Works Anywhere" data-desc="Designed for school PCs and mobile browsers — works even in airplane mode once opened.">
+        <span class="eyebrow">02 Offline First</span>
+        <h3>Built for real connections</h3>
+        <p>Lightweight interfaces that install like native apps and keep running smoothly when the internet drops.</p>
       </article>
-      <article class="step" data-title="AI Creative Lab" data-meta="Visuals • Video Experiments" data-desc="AI-assisted visual storytelling and custom media experiments built for clarity and impact.">
-        <span class="eyebrow">03 AI Studio</span>
-        <h3>Creative experiments</h3>
-        <p>Blending modern AI workflows with tight art direction so every video and visual asset feels intentional.</p>
+      <article class="step" data-title="Custom Builds" data-meta="Apps • Sites • Deliverables" data-desc="Need a custom web tool, clean website, or formatted document? Built directly to your brief.">
+        <span class="eyebrow">03 Direct Work</span>
+        <h3>Tailored digital builds</h3>
+        <p>From fast single-purpose utilities to complete web experiences — crafted with the same attention to detail.</p>
       </article>
     </div>
 
@@ -751,9 +781,9 @@
         <span>ZEHNIX LAB</span>
       </div>
       <div class="story-screen">
-        <strong id="story-card-title">Zehnix PDF &amp; Web Apps</strong>
-        <span id="story-card-meta">100% Client-Side • Zero Uploads</span>
-        <span id="story-card-desc" style="margin-top:0.5rem;color:#EDE7F6;">Files stay on your computer or phone. Built with Astro, Service Workers, and zero tracking.</span>
+        <strong id="story-card-title">Zehnix PDF</strong>
+        <span id="story-card-meta">14 Offline Tools • Zero Uploads</span>
+        <span id="story-card-desc" style="margin-top:0.5rem;color:#EDE7F6;">Split, merge, compress, sign, redact, crop, and watermark PDFs right in your browser tab.</span>
       </div>
     </div>
   </section>
@@ -761,14 +791,13 @@
   <section class="projects-sec" id="work">
     <div class="projects-head">
       <div>
-        <p class="eyebrow">Expandable Registry</p>
-        <h2 class="split" data-split>The Ecosystem</h2>
+        <p class="eyebrow">Live &amp; Upcoming</p>
+        <h2 class="split" data-split>Tools &amp; Releases</h2>
       </div>
       <div class="filter-bar" role="group" aria-label="Filter projects by category">
         <button class="filter-btn" data-filter="all" aria-pressed="true">All</button>
         <button class="filter-btn" data-filter="tools" aria-pressed="false">Web Tools</button>
-        <button class="filter-btn" data-filter="docs" aria-pressed="false">Docs &amp; Guides</button>
-        <button class="filter-btn" data-filter="studio" aria-pressed="false">AI Lab</button>
+        <button class="filter-btn" data-filter="soon" aria-pressed="false">Coming Soon</button>
       </div>
     </div>
 
@@ -776,61 +805,61 @@
     <p class="empty-state" id="empty-state" hidden>No items in this category yet — check back soon.</p>
   </section>
 
-  <section class="stack" id="principles">
+  <section class="stack" id="standards">
     <div class="stack-head">
-      <p class="eyebrow">How It Scales</p>
-      <h2 data-reveal>Built to grow without rewrites</h2>
-      <p data-reveal>One central registry powers the entire hub. Add a new app, doc pack, or AI project in seconds.</p>
+      <p class="eyebrow">The Standard</p>
+      <h2 data-reveal>Built without shortcuts</h2>
+      <p data-reveal>Why every Zehnix release feels lighter and cleaner than typical ad-filled web tools.</p>
     </div>
 
     <article class="stack-card">
-      <span class="eyebrow">01 • Zero Bloat</span>
+      <span class="eyebrow">01 • Private by Default</span>
       <div>
-        <h3>Offline-first &amp; fast on mid-range phones</h3>
-        <p>Every tool is designed for real-world connections — lightweight assets, instant loads, and no forced sign-ups.</p>
+        <h3>Your files never leave your device</h3>
+        <p>No account walls, no cloud uploads, and no hidden watermarks forced onto your work.</p>
       </div>
     </article>
 
     <article class="stack-card">
-      <span class="eyebrow">02 • One Signature</span>
+      <span class="eyebrow">02 • Works Offline</span>
       <div>
-        <h3>Watermark, footer &amp; brand lockup</h3>
-        <p>Whether it is a shared Word doc, a school PC utility, or an AI video, people immediately recognize who built it.</p>
+        <h3>Fast on mid-range phones &amp; PCs</h3>
+        <p>Optimized assets and local caching mean tools load instantly and keep working offline.</p>
       </div>
     </article>
 
     <article class="stack-card">
-      <span class="eyebrow">03 • Open Expansion</span>
+      <span class="eyebrow">03 • Zero Clutter</span>
       <div>
-        <h3>Add new cards from one data list</h3>
-        <p>Edit the project list in one place, push to GitHub, and Cloudflare Pages updates the live hub automatically.</p>
+        <h3>Clean tools, no pop-up ads</h3>
+        <p>Direct, distraction-free interfaces built for people who just want to get their work done.</p>
       </div>
     </article>
   </section>
 
-  <section class="numbers" aria-label="Ecosystem Snapshot">
-    <div data-reveal><strong data-count="11">0</strong><span>PDF tools shipped offline</span></div>
+  <section class="numbers" aria-label="Snapshot">
+    <div data-reveal><strong data-count="14">0</strong><span>Offline PDF tools live</span></div>
     <div data-reveal><strong data-count="100">0</strong><span>Percent client-side privacy</span></div>
-    <div data-reveal><strong data-count="3">0</strong><span>Core creative pillars</span></div>
+    <div data-reveal><strong data-count="0">0</strong><span>Ads, logins, or tracking</span></div>
   </section>
 
   <section class="cta" id="contact">
-    <p class="eyebrow" data-reveal>Apps • Tools • Docs • AI Lab</p>
+    <p class="eyebrow" data-reveal>Custom Tools • Websites • Digital Builds</p>
     <h2 class="split" data-split>Need something built with this craft?</h2>
-    <p data-reveal>Custom web tools, clean watermarked documents, or AI-assisted creative work — message directly on WhatsApp.</p>
+    <p data-reveal>Whether it is a custom web utility, a fast website, or a clean digital deliverable — message directly on WhatsApp.</p>
     <div class="cta-actions" data-reveal>
-      <a class="btn-wa" href="https://wa.me/923196893823?text=Salam%20Zehnix%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
+      <a class="btn-wa" href="https://wa.me/923196893823?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%0AI%20saw%20the%20Zehnix%20Hub%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.31h.01c5.52 0 10.02-4.5 10.02-10.02A9.97 9.97 0 0 0 12.03 2Zm5.84 14.23c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.02 2.13 1.34 2.43 1.49.3.15.48.13.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.23.57.35.08.13.08.73-.17 1.43Z"/></svg>
         <span>Chat on WhatsApp</span>
       </a>
-      <a class="btn-ghost" href="https://mipdf.pages.dev/" target="_blank" rel="noopener noreferrer">Try Zehnix PDF</a>
+      <a class="btn-ghost" href="https://zehnix-pdf.pages.dev/" target="_blank" rel="noopener noreferrer">Open Zehnix PDF</a>
     </div>
   </section>
 </main>
 
 <footer>
   <span>&copy; 2026 Zehnix. Built &amp; deployed on Cloudflare Pages.</span>
-  <span>Direct contact: <a href="https://wa.me/923196893823" target="_blank" rel="noopener noreferrer">WhatsApp +92 319 6893823</a></span>
+  <span>Direct contact: <a href="https://wa.me/923196893823?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%0AI%20saw%20the%20Zehnix%20Hub%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp +92 319 6893823</a></span>
 </footer>
 
 <script src="/projects.js"></script>
@@ -847,9 +876,14 @@
 
   function renderProjects() {
     track.innerHTML = projects.map(function (p) {
-      var isExternal = p.url && p.url.indexOf('http') === 0;
+      var hasUrl = Boolean(p.url);
+      var isExternal = hasUrl && p.url.indexOf('http') === 0;
       var targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
       var tagsHtml = (p.tags || []).map(function (t) { return '<span>' + t + '</span>'; }).join('');
+      var footHtml = hasUrl
+        ? '<a class="p-link" href="' + p.url + '"' + targetAttr + '>' + p.cta + ' &rarr;</a>'
+        : '<span class="p-muted-note">' + p.cta + '</span>';
+
       return (
         '<article class="p-card" data-cat="' + p.category + '">' +
           '<div>' +
@@ -863,9 +897,7 @@
               '<div class="p-tags">' + tagsHtml + '</div>' +
             '</div>' +
           '</div>' +
-          '<div class="p-foot">' +
-            '<a class="p-link" href="' + p.url + '"' + targetAttr + '>' + p.cta + ' &rarr;</a>' +
-          '</div>' +
+          '<div class="p-foot">' + footHtml + '</div>' +
         '</article>'
       );
     }).join('');
@@ -891,9 +923,9 @@
     });
   });
 
-  if (root.classList.contains('reduce') || root.classList.contains('lite')) return;
-  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-    root.classList.add('reduce');
+  var isReducedOrLite = root.classList.contains('reduce') || root.classList.contains('lite');
+  if (isReducedOrLite || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+    if (!isReducedOrLite) root.classList.add('reduce');
     return;
   }
 
@@ -901,7 +933,6 @@
   gsap.defaults({ force3D: true });
   ScrollTrigger.config({ ignoreMobileResize: true });
 
-  /* Mount Lenis ONLY on fine-pointer desktop; keep native 60fps compositor scroll on touchscreens */
   var hasFinePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var lenis = null;
   if (hasFinePointer && typeof Lenis !== 'undefined') {
@@ -923,20 +954,44 @@
     return el.querySelectorAll('.wi');
   }
 
+  /* Cinematic instant section transition (no long scroll past pinned sections) */
+  var veil = document.querySelector('.page-veil');
+  var isTransitioning = false;
+
+  function jumpToSection(id) {
+    var isTop = id === '#top';
+    var target = isTop ? document.getElementById('top') : document.querySelector(id);
+    if (!target || isTransitioning) return;
+    isTransitioning = true;
+
+    if (lenis) lenis.stop();
+
+    gsap.timeline({
+      onComplete: function () {
+        if (lenis) lenis.start();
+        isTransitioning = false;
+      }
+    })
+    .to(veil, { opacity: 1, duration: 0.22, ease: 'power2.out' })
+    .add(function () {
+      var y = isTop ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY);
+      if (lenis) {
+        lenis.scrollTo(y, { immediate: true, force: true });
+      } else {
+        window.scrollTo(0, y);
+      }
+      ScrollTrigger.update();
+    })
+    .to(veil, { opacity: 0, duration: 0.34, ease: 'power2.inOut', delay: 0.04 })
+    .fromTo(target, { y: 18, opacity: 0.45 }, { y: 0, opacity: 1, duration: 0.42, ease: 'expo.out', clearProps: 'transform,opacity' }, '-=0.26');
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var id = a.getAttribute('href');
-      var target = id === '#top' ? document.body : document.querySelector(id);
-      if (!target) return;
+      if (id === '#main') return;
       e.preventDefault();
-      if (lenis) {
-        lenis.scrollTo(id === '#top' ? 0 : target);
-      } else {
-        window.scrollTo({
-          top: id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY - 64,
-          behavior: 'smooth'
-        });
-      }
+      jumpToSection(id);
     });
   });
 
@@ -944,7 +999,6 @@
   mm.add({ desktop: '(min-width: 900px)', mobile: '(max-width: 899px)' }, function (ctx) {
     var desktop = ctx.conditions.desktop;
     var stepOffset = desktop ? 36 : 24;
-    /* Smooth scrub: direct lock when Lenis smooths desktop; gentle 0.35s GPU glide on native touch scroll */
     var smoothScrub = lenis ? true : 0.35;
 
     gsap.timeline({ defaults: { ease: 'expo.out' } })

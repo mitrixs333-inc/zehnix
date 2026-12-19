@@ -1,0 +1,18 @@
+# Zehnix Hub
+
+> Independent digital lab building fast, offline-first web tools and privacy-first browser utilities. Zero uploads, zero accounts, zero ads.
+
+- **Website:** https://zehnix-hub.pages.dev/
+- **Focus:** Client-side web apps, progressive web apps (PWAs), and custom digital builds that run locally on the user's own device.
+- **Contact:** WhatsApp (+92 319 6893823)
+
+## Live Flagship Products
+
+- [Zehnix PDF](https://zehnix-pdf.pages.dev/): 17 free offline-first PDF tools running 100% locally in your browser via WebAssembly, `pdf-lib`, and `pdfjs-dist` — including PDF Studio, Split, Merge, Compress, Images to PDF, Annotate & Fill, Sign, Organize, Crop, Redact, Protect (AES-256), Unlock, Numbers & Watermark, Metadata, PDF to Images, PDF to Text, and Image Size.
+- Full AI summary for Zehnix PDF: https://zehnix-pdf.pages.dev/llms.txt
+
+## Standards
+
+- **Private by default:** Files stay inside the browser tab; zero server uploads and zero hidden watermarks.
+- **Offline first:** Lightweight static builds cached locally via Service Workers so core tools work even in airplane mode.
+- **Zero clutter:** Distraction-free interfaces without pop-up ads or forced signups.

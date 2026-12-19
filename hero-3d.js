@@ -18,35 +18,39 @@ export function initHero3D(container, fallbackEl, opts = {}) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(dpr);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.22;
+  renderer.toneMappingExposure = 1.15;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-  camera.position.set(0, 0, 5.15);
+  camera.position.set(0, 0, 5.25);
 
-  // Studio rim lighting for obsidian/platinum/violet depth
-  scene.add(new THREE.HemisphereLight(0xf3eeff, 0x120a22, 0.92));
+  // Polished dark-studio 3-point + rim lighting
+  scene.add(new THREE.HemisphereLight(0xf6f3ff, 0x100820, 0.95));
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 2.45);
-  keyLight.position.set(3.2, 4.0, 5.0);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.35);
+  keyLight.position.set(3.4, 4.2, 5.2);
   scene.add(keyLight);
 
-  const accentLight = new THREE.PointLight(0x8b5cf6, 16, 12, 1.5);
-  accentLight.position.set(-2.6, -1.6, 2.9);
+  const fillLight = new THREE.DirectionalLight(0xd8ccf9, 0.85);
+  fillLight.position.set(-4.0, 1.8, 3.0);
+  scene.add(fillLight);
+
+  const accentLight = new THREE.PointLight(0x7c3aed, 14, 12, 1.6);
+  accentLight.position.set(-2.4, -1.8, 2.8);
   scene.add(accentLight);
 
-  const rimLight = new THREE.PointLight(0x14b8a6, 13, 12, 1.5);
+  const rimLight = new THREE.PointLight(0x14b8a6, 12, 12, 1.6);
   rimLight.position.set(2.8, 2.4, -2.5);
   scene.add(rimLight);
 
-  // Procedural studio reflections (zero external HDR download)
+  // Procedural studio reflection map (zero external HDR download)
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
   envScene.background = new THREE.Color(0x0b0713);
   const panelGeo = new THREE.PlaneGeometry(8, 8);
-  const p1 = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xeae4ff }));
+  const p1 = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xf1ecff }));
   p1.position.set(5, 6, 4);
   p1.lookAt(0, 0, 0);
   envScene.add(p1);
@@ -62,24 +66,24 @@ export function initHero3D(container, fallbackEl, opts = {}) {
   scene.environment = envRT.texture;
   pmrem.dispose();
 
-  // Subtle ambient particle halo
-  const pCount = 72;
+  // Subtle floating dust particles around the wide orbital rings
+  const pCount = 68;
   const pPos = new Float32Array(pCount * 3);
   for (let i = 0; i < pCount; i++) {
-    const r = 1.8 + Math.random() * 1.4;
+    const r = 1.95 + Math.random() * 1.15;
     const theta = Math.random() * Math.PI * 2;
     const phi = Math.acos(2 * Math.random() - 1);
     pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
     pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-    pPos[i * 3 + 2] = r * Math.cos(phi) * 0.55;
+    pPos[i * 3 + 2] = r * Math.cos(phi) * 0.5;
   }
   const pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
   const pMat = new THREE.PointsMaterial({
     color: 0xa78bfa,
-    size: 0.03,
+    size: 0.028,
     transparent: true,
-    opacity: 0.48,
+    opacity: 0.45,
     depthWrite: false
   });
   const particles = new THREE.Points(pGeo, pMat);
@@ -95,15 +99,15 @@ export function initHero3D(container, fallbackEl, opts = {}) {
 
   const loader = new GLTFLoader();
   loader.load(
-    opts.modelUrl || '/assets/z_core_hero_v3.glb',
+    opts.modelUrl || '/assets/z_core_hero_v4.glb',
     (gltf) => {
-      // z_core_hero_v3.glb is baked upright facing +Z directly in Sculta — NO extra X rotation!
+      // Baked upright facing +Z directly in Sculta with upper cutout + lavender slash
       const root = gltf.scene;
       const box = new THREE.Box3().setFromObject(root);
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = 2.68 / maxDim;
+      const scale = 2.76 / maxDim;
       root.scale.setScalar(scale);
       root.position.sub(center.multiplyScalar(scale));
 
@@ -114,12 +118,12 @@ export function initHero3D(container, fallbackEl, opts = {}) {
         if (n.includes('halo_accent')) haloAccent = child;
         if (n.includes('z_prism')) prismMesh = child;
         if (child.material && child.material.isMeshStandardMaterial) {
-          child.material.envMapIntensity = 1.3;
+          child.material.envMapIntensity = 1.32;
         }
       });
 
       pivot.add(root);
-      pivot.rotation.set(0.06, -0.2, 0.0);
+      pivot.rotation.set(0.06, -0.18, 0.0);
       loaded = true;
       container.classList.add('is-ready');
       if (fallbackEl) fallbackEl.classList.add('is-hidden');
@@ -141,21 +145,59 @@ export function initHero3D(container, fallbackEl, opts = {}) {
   const ro = new ResizeObserver(resize);
   ro.observe(container);
 
-  let targetRX = 0.06;
-  let targetRY = -0.2;
-  let currRX = targetRX;
-  let currRY = targetRY;
+  // Subtle pointer follow + direct touch/mouse drag-to-tilt with spring return
+  let baseRX = 0.05;
+  let baseRY = -0.16;
+  let followRX = 0;
+  let followRY = 0;
+  let dragRX = 0;
+  let dragRY = 0;
+  let currRX = baseRX;
+  let currRY = baseRY;
   let scrollProgress = 0;
 
-  const onPointerMove = (e) => {
+  let isDragging = false;
+  let startX = 0;
+  let startY = 0;
+  let dragStartRX = 0;
+  let dragStartRY = 0;
+
+  const hitArea = container.parentElement || container;
+  hitArea.style.cursor = 'grab';
+
+  const onDown = (e) => {
+    isDragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    dragStartRX = dragRX;
+    dragStartRY = dragRY;
+    hitArea.style.cursor = 'grabbing';
+  };
+
+  const onMove = (e) => {
+    if (isDragging) {
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      dragRY = Math.max(-1.05, Math.min(1.05, dragStartRY + dx * 0.0085));
+      dragRX = Math.max(-0.65, Math.min(0.65, dragStartRX + dy * 0.0065));
+      return;
+    }
+    // Gentle follow even on coarse touch moves inside hero
     const nx = (e.clientX / window.innerWidth) * 2 - 1;
     const ny = (e.clientY / window.innerHeight) * 2 - 1;
-    targetRY = -0.18 + nx * 0.42;
-    targetRX = 0.05 + ny * 0.24;
+    followRY = nx * 0.28;
+    followRX = ny * 0.16;
   };
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-  }
+
+  const onUp = () => {
+    isDragging = false;
+    hitArea.style.cursor = 'grab';
+  };
+
+  hitArea.addEventListener('pointerdown', onDown, { passive: true });
+  window.addEventListener('pointermove', onMove, { passive: true });
+  window.addEventListener('pointerup', onUp, { passive: true });
+  window.addEventListener('pointercancel', onUp, { passive: true });
 
   const onScroll = () => {
     const maxH = Math.max(window.innerHeight, 1);
@@ -171,8 +213,8 @@ export function initHero3D(container, fallbackEl, opts = {}) {
   );
   io.observe(container);
 
-  const targetColor = new THREE.Color(0x8b5cf6);
-  const currColor = new THREE.Color(0x8b5cf6);
+  const targetColor = new THREE.Color(0x7c3aed);
+  const currColor = new THREE.Color(0x7c3aed);
 
   let rafId = 0;
   const clock = new THREE.Clock();
@@ -182,17 +224,25 @@ export function initHero3D(container, fallbackEl, opts = {}) {
     if (!inView || document.hidden) return;
 
     const t = clock.getElapsedTime();
-    currRX += (targetRX - currRX) * 0.06;
-    currRY += (targetRY - currRY) * 0.06;
 
-    pivot.rotation.x = currRX + Math.sin(t * 0.72) * 0.05 + scrollProgress * 0.24;
-    pivot.rotation.y = currRY + Math.sin(t * 0.48) * 0.16 + scrollProgress * 0.5;
-    pivot.position.y = Math.sin(t * 0.9) * 0.065 - scrollProgress * 0.26;
+    // Gently spring drag offsets back to rest when released
+    if (!isDragging) {
+      dragRX *= 0.94;
+      dragRY *= 0.94;
+    }
 
-    if (haloOuter) haloOuter.rotation.z = t * 0.2;
-    if (haloAccent) haloAccent.rotation.z = -t * 0.3;
-    particles.rotation.y = t * 0.032 + scrollProgress * 0.22;
-    particles.rotation.x = Math.sin(t * 0.2) * 0.06;
+    const goalRX = baseRX + followRX + dragRX + Math.sin(t * 0.72) * 0.04 + scrollProgress * 0.22;
+    const goalRY = baseRY + followRY + dragRY + Math.sin(t * 0.45) * 0.11 + scrollProgress * 0.45;
+    currRX += (goalRX - currRX) * 0.09;
+    currRY += (goalRY - currRY) * 0.09;
+
+    pivot.rotation.x = currRX;
+    pivot.rotation.y = currRY;
+    pivot.position.y = Math.sin(t * 0.9) * 0.055 - scrollProgress * 0.24;
+
+    if (haloOuter) haloOuter.rotation.z = t * 0.16;
+    if (haloAccent) haloAccent.rotation.z = -t * 0.24;
+    particles.rotation.y = t * 0.03 + scrollProgress * 0.2;
 
     currColor.lerp(targetColor, 0.08);
     accentLight.color.copy(currColor);
@@ -215,7 +265,10 @@ export function initHero3D(container, fallbackEl, opts = {}) {
       cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
+      hitArea.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
       window.removeEventListener('scroll', onScroll);
       envRT.dispose();
       renderer.dispose();

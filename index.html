@@ -73,7 +73,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
   :root {
@@ -98,6 +98,7 @@
     --display: "Bricolage Grotesque", system-ui, sans-serif;
     --text: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, monospace;
+    --serif: "Instrument Serif", Georgia, serif;
     --pad: clamp(1.25rem, 5vw, 4.75rem);
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -952,7 +953,7 @@
   footer a { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
   footer a:hover { color: var(--wa); }
 
-  /* === MotionSites v7 Gallery Polish === */
+  /* === v7 Gallery Polish === */
   .arch-rails {
     position: fixed;
     inset: 0;
@@ -1162,10 +1163,10 @@
     color: var(--muted);
     margin-bottom: 1rem;
   }
-  .status-pill-text::after { content: " • v10"; }
+  .status-pill-text::after { content: " • v11"; }
   @media (max-width: 480px) { .status-pill-text::after { content: ""; } }
 
-  /* === MotionSites v8 Seamless Video & 3D Atmosphere === */
+  /* === v8 Seamless Video & 3D Atmosphere === */
   .hero-video-bg {
     position: absolute;
     inset: 0;
@@ -1240,9 +1241,348 @@
   .lite .hero-video-bg, .reduce .hero-video-bg,
   .lite .stage-video-bg, .reduce .stage-video-bg,
   .lite .card-video-bg, .reduce .card-video-bg { display: none; }
+
+  /* === Zehnix Hub v11 — Extraordinary Signature Layer === */
+
+  /* 1. Session-Gated 000 -> 100 Obsidian Counter Preloader */
+  .z-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #07040D;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    transition: opacity 0.6s var(--ease-out), visibility 0.6s var(--ease-out);
+  }
+  .z-preloader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .lite .z-preloader, .reduce .z-preloader, .no-js .z-preloader { display: none !important; }
+  .z-pre-inner {
+    width: min(92vw, 420px);
+    display: grid;
+    gap: 1.15rem;
+    text-align: center;
+  }
+  .z-pre-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .z-pre-word {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(3.2rem, 11vw, 5.2rem);
+    line-height: 0.95;
+    color: var(--fg);
+    letter-spacing: -0.01em;
+    min-height: 1em;
+  }
+  .z-pre-count {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+    letter-spacing: 0.16em;
+    color: var(--accent);
+  }
+  .z-pre-bar {
+    height: 2px;
+    width: 100%;
+    background: rgba(237, 231, 246, 0.1);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .z-pre-bar i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #6D28D9, #C4B5FD, #14B8A6);
+    transform-origin: left;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  /* 2. Interactive Particle Constellation Canvas in Hero */
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .lite .hero-particles, .reduce .hero-particles { display: none; }
+
+  /* 3. Giant Architectural Ghost Display Wordmark */
+  .hero-ghost-word {
+    position: absolute;
+    inset: auto 0 3% 0;
+    z-index: 0;
+    text-align: center;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(4.8rem, 21vw, 19rem);
+    line-height: 0.82;
+    letter-spacing: -0.055em;
+    color: rgba(237, 231, 246, 0.036);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.18) 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.18) 85%, transparent 100%);
+  }
+  @media (max-width: 899px) {
+    .hero-ghost-word { inset: 14% 0 auto 0; font-size: 23vw; opacity: 0.8; }
+  }
+
+  /* 4. Instrument Serif Editorial Contrast */
+  .hero-copy h1 .accent-word {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.14em;
+    letter-spacing: -0.01em;
+    padding-right: 0.06em;
+    background: linear-gradient(125deg, #EDE7F6 0%, #C4B5FD 48%, #A78BFA 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .serif-accent {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.12em;
+    letter-spacing: 0;
+    color: var(--active-accent);
+  }
+
+  /* 5. Liquid-Metal Shine-Sweep Buttons & Hover Bloom */
+  .btn-primary, .btn-ghost, .btn-wa, .dock-cta {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-primary::after, .btn-ghost::after, .btn-wa::after, .dock-cta::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.48) 49%, transparent 74%);
+    transform: translateX(-135%) skewX(-12deg);
+    transition: transform 0.68s var(--ease-out);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .btn-ghost::after {
+    background: linear-gradient(115deg, transparent 22%, rgba(196, 181, 253, 0.32) 49%, transparent 74%);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover::after,
+    .btn-ghost:hover::after,
+    .btn-wa:hover::after,
+    .dock-cta:hover::after {
+      transform: translateX(135%) skewX(-12deg);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 28px rgba(167, 139, 250, 0.38), 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .btn-ghost:hover {
+      border-color: rgba(196, 181, 253, 0.55);
+      box-shadow: 0 0 24px rgba(109, 40, 217, 0.28);
+    }
+    .btn-wa:hover {
+      box-shadow: 0 0 28px rgba(37, 211, 102, 0.35);
+    }
+  }
+  .btn-primary > *, .btn-ghost > *, .btn-wa > * { position: relative; z-index: 3; }
+
+  /* 6. Kinetic Seamless Capabilities Marquee */
+  .marquee-band {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(18, 12, 31, 0.55);
+    overflow: hidden;
+    padding: 0.95rem 0;
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: z-marquee 28s linear infinite;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .marquee-band:hover .marquee-track { animation-play-state: paused; }
+  }
+  .reduce .marquee-track { animation: none; }
+  .marquee-group {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    padding-right: 2.2rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .marquee-group b {
+    font-weight: 500;
+    color: var(--fg);
+  }
+  .marquee-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--active-accent);
+    flex-shrink: 0;
+    box-shadow: 0 0 8px var(--active-accent);
+  }
+  @keyframes z-marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  /* 7. Motion & R&D Reel (AXON Live Video Studies) */
+  .reel-sec {
+    padding: clamp(4.5rem, 9vh, 6.75rem) var(--pad);
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 1280px) {
+    .reel-sec { padding-inline: max(var(--pad), calc((100vw - 1400px) / 2)); }
+  }
+  .reel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 2.1rem;
+  }
+  .reel-head p.reel-sub {
+    color: var(--muted);
+    max-width: 38ch;
+    font-size: 0.95rem;
+  }
+  .reel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+  @media (max-width: 899px) {
+    .reel-grid { grid-template-columns: 1fr; gap: 1rem; }
+  }
+  .reel-card {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #120C1F;
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.1rem 1.2rem;
+    transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .reel-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(196, 181, 253, 0.55);
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.58), 0 0 36px rgba(109, 40, 217, 0.22);
+    }
+    .reel-card:hover .reel-vid { transform: scale(1.045); }
+  }
+  .reel-vid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+    transform: scale(1.01);
+    transition: transform 0.7s var(--ease-out), opacity 0.35s linear;
+  }
+  .reel-vid.is-playing { opacity: var(--v-fade, 0.78); transition: transform 0.7s var(--ease-out); }
+  .lite .reel-vid, .reduce .reel-vid { display: none; }
+  .reel-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(11, 7, 19, 0.5) 0%, rgba(11, 7, 19, 0.12) 45%, rgba(11, 7, 19, 0.84) 100%);
+  }
+  .reel-top, .reel-meta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .reel-index {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: rgba(237, 231, 246, 0.82);
+    padding: 0.24rem 0.56rem;
+    border-radius: 999px;
+    background: rgba(11, 7, 19, 0.55);
+    border: 1px solid rgba(237, 231, 246, 0.16);
+  }
+  .reel-meta h3 {
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+  .reel-meta h3 em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: #C4B5FD;
+    font-size: 1.12em;
+  }
+  .reel-tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  /* Subtle hero orbit meta fixed monospace width to avoid scramble jitter */
+  .hero-orbit-meta span { display: inline-block; min-width: 9ch; }
+  .hero-orbit-meta span:last-child { text-align: right; }
 </style>
 </head>
 <body>
+<div class="z-preloader" id="z-preloader" aria-hidden="true">
+  <div class="z-pre-inner">
+    <div class="z-pre-top">
+      <span>ZEHNIX LAB</span>
+      <span class="z-pre-count" id="z-pre-count">000</span>
+    </div>
+    <div class="z-pre-word" id="z-pre-word">Design</div>
+    <div class="z-pre-bar"><i id="z-pre-bar"></i></div>
+  </div>
+</div>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="ambient-aura" id="ambient-aura" aria-hidden="true"></div>
 <div class="arch-rails" aria-hidden="true"></div>
@@ -1276,10 +1616,10 @@
 
 <nav class="dock-wrap" aria-label="Primary navigation">
   <div class="dock">
-    <a href="#top" class="active">Home</a>
-    <a href="#craft">Craft</a>
-    <a href="#work">Tools</a>
-    <a href="#standards">Standards</a>
+    <a href="#top" class="active" data-scramble>Home</a>
+    <a href="#craft" data-scramble>Craft</a>
+    <a href="#work" data-scramble>Tools</a>
+    <a href="#standards" data-scramble>Standards</a>
     <a href="#contact" class="dock-cta">Contact</a>
   </div>
 </nav>
@@ -1287,11 +1627,13 @@
 <main id="main">
   <section class="hero" id="top">
     <video class="hero-video-bg" data-bg-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260806_133255_956f653f-5d80-4b06-abd5-0f46c98b60fa.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>
+    <canvas class="hero-particles" id="hero-particles" aria-hidden="true"></canvas>
+    <div class="hero-ghost-word" aria-hidden="true">ZEHNIX</div>
     <div class="hero-video-vignette" aria-hidden="true"></div>
     <div class="hero-grid-bg" aria-hidden="true"></div>
 
     <div class="hero-copy">
-      <a class="hero-badge" href="https://zehnix-pdf.pages.dev/" target="_blank" rel="noopener noreferrer" data-hero><span class="hero-badge-chip">Live</span><span>Zehnix PDF v2 &middot; 17 offline tools &rarr;</span></a>
+      <a class="hero-badge" href="https://zehnix-pdf.pages.dev/" target="_blank" rel="noopener noreferrer" data-hero><span class="hero-badge-chip">Live</span><span>Zehnix PDF &middot; 17 offline tools &rarr;</span></a>
       <h1 class="split" data-split>Sharp tools.<br>Built to <span class="accent-word">keep</span>.</h1>
       <p class="lead" data-hero>Offline-first web apps and practical digital utilities — engineered to run fast right on your own device with zero bloat.</p>
       <div class="hero-actions" data-hero>
@@ -1317,11 +1659,36 @@
         </svg>
       </div>
       <div class="hero-orbit-meta">
-        <span>Z-CORE 3D</span>
-        <span>EST. 2026</span>
+        <span data-scramble-init="Z-CORE 3D">Z-CORE 3D</span>
+        <span data-scramble-init="EST. 2026">EST. 2026</span>
       </div>
     </div>
   </section>
+
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <b>Offline-First</b><span class="marquee-dot"></span>
+        <span>Zero Uploads</span><span class="marquee-dot"></span>
+        <b>PDF Studio</b><span class="marquee-dot"></span>
+        <span>17 Live Tools</span><span class="marquee-dot"></span>
+        <b>AES-256 Local</b><span class="marquee-dot"></span>
+        <span>WASM Engine</span><span class="marquee-dot"></span>
+        <b>No Watermarks</b><span class="marquee-dot"></span>
+        <span>Cloudflare Edge</span><span class="marquee-dot"></span>
+      </div>
+      <div class="marquee-group">
+        <b>Offline-First</b><span class="marquee-dot"></span>
+        <span>Zero Uploads</span><span class="marquee-dot"></span>
+        <b>PDF Studio</b><span class="marquee-dot"></span>
+        <span>17 Live Tools</span><span class="marquee-dot"></span>
+        <b>AES-256 Local</b><span class="marquee-dot"></span>
+        <span>WASM Engine</span><span class="marquee-dot"></span>
+        <b>No Watermarks</b><span class="marquee-dot"></span>
+        <span>Cloudflare Edge</span><span class="marquee-dot"></span>
+      </div>
+    </div>
+  </div>
 
   <section class="statement-sec">
     <p class="sec-kicker-hub" data-reveal>01 // Manifesto</p>
@@ -1411,6 +1778,51 @@
     <p class="empty-state" id="empty-state" hidden>No items in this category yet — check back soon.</p>
   </section>
 
+  <section class="reel-sec" id="lab" aria-label="Motion studies">
+    <div class="reel-head">
+      <div>
+        <p class="eyebrow" data-reveal>02 // Motion Studies</p>
+        <h2 class="split" data-split>Inside the <span class="serif-accent">lab</span></h2>
+      </div>
+      <p class="reel-sub" data-reveal>Ambient shaders, optical glass loops, and GPU-composited motion tests running cleanly at 60fps.</p>
+    </div>
+    <div class="reel-grid">
+      <article class="reel-card" data-reveal>
+        <video class="reel-vid" data-bg-src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/facet-glass-hero.mp4" autoplay loop muted playsinline preload="none" aria-hidden="true"></video>
+        <div class="reel-scrim" aria-hidden="true"></div>
+        <div class="reel-top">
+          <span class="reel-index">01 / STUDY</span>
+          <span class="reel-tag">WebGL Glass</span>
+        </div>
+        <div class="reel-meta">
+          <h3>Prism <em>shell</em></h3>
+        </div>
+      </article>
+      <article class="reel-card" data-reveal>
+        <video class="reel-vid" data-bg-src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/stellarmind-hero.mp4" autoplay loop muted playsinline preload="none" aria-hidden="true"></video>
+        <div class="reel-scrim" aria-hidden="true"></div>
+        <div class="reel-top">
+          <span class="reel-index">02 / STUDY</span>
+          <span class="reel-tag">Shader Loop</span>
+        </div>
+        <div class="reel-meta">
+          <h3>Nebular <em>loop</em></h3>
+        </div>
+      </article>
+      <article class="reel-card" data-reveal>
+        <video class="reel-vid" data-bg-src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/oraciteslArea.mp4" autoplay loop muted playsinline preload="none" aria-hidden="true"></video>
+        <div class="reel-scrim" aria-hidden="true"></div>
+        <div class="reel-top">
+          <span class="reel-index">03 / STUDY</span>
+          <span class="reel-tag">Spatial Field</span>
+        </div>
+        <div class="reel-meta">
+          <h3>Lattices <em>zone</em></h3>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section class="stack" id="standards">
     <div class="stack-head">
       <p class="eyebrow">The Standard</p>
@@ -1455,7 +1867,7 @@
   <section class="cta" id="contact">
     <div class="cta-panel">
       <p class="eyebrow" data-reveal>Custom Tools • Websites • Digital Builds</p>
-      <h2 class="split" data-split>Need something built with this craft?</h2>
+      <h2 class="split" data-split>Need something built with this <span class="serif-accent">craft?</span></h2>
       <p data-reveal>Whether it is a custom web utility, a fast website, or a clean digital deliverable — message directly on WhatsApp.</p>
       <div class="cta-actions" data-reveal>
         <a class="btn-wa" href="https://wa.me/923196893823?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%0AI%20saw%20the%20Zehnix%20Hub%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">
@@ -1765,7 +2177,11 @@
     function setChapter(i) {
       if (i === activeChapter) return;
       activeChapter = i;
-      if (idxEl) idxEl.textContent = 'CHAPTER 0' + (i + 1) + ' / 0' + steps.length;
+      if (idxEl) {
+        var chText = 'CHAPTER 0' + (i + 1) + ' / 0' + steps.length;
+        if (typeof window.zehnixScramble === 'function') window.zehnixScramble(idxEl, chText, 240);
+        else idxEl.textContent = chText;
+      }
       var pf = document.getElementById('story-prog-fill');
       if (pf) pf.style.transform = 'scaleX(' + ((i + 1) / steps.length) + ')';
       scenes.forEach(function (sc, idx) { sc.classList.toggle('is-active', idx === i); });
@@ -1852,6 +2268,7 @@
   var FADE = 0.85;
 
   function baseOpacity(v) {
+    if (v.classList.contains('reel-vid')) return 0.80;
     if (v.classList.contains('hero-video-bg')) return window.innerWidth <= 899 ? 0.36 : 0.48;
     if (v.classList.contains('stage-video-bg')) return 0.36;
     return 0.32;
@@ -1952,6 +2369,223 @@
       });
       wake();
     }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var lowTier = root.classList.contains('lite') || root.classList.contains('reduce');
+
+  /* --- A. Terminal Scramble / Decode Utility --- */
+  var CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ/#*+';
+  function scramble(el, targetText, duration) {
+    if (!el || lowTier) {
+      if (el && targetText != null) el.textContent = targetText;
+      return;
+    }
+    var finalStr = targetText != null ? targetText : (el.dataset.origText || el.textContent);
+    if (!el.dataset.origText) el.dataset.origText = finalStr;
+    var dur = duration || 320;
+    var start = performance.now();
+    if (el._scrRaf) cancelAnimationFrame(el._scrRaf);
+    function frame(now) {
+      var p = Math.min(1, (now - start) / dur);
+      var lock = Math.floor(p * finalStr.length);
+      var out = '';
+      for (var i = 0; i < finalStr.length; i++) {
+        var ch = finalStr[i];
+        if (ch === ' ' || ch === '/' || ch === '.') { out += ch; continue; }
+        out += i < lock ? ch : CHARS[(Math.floor(now * 0.06) + i * 7) % CHARS.length];
+      }
+      el.textContent = p >= 1 ? finalStr : out;
+      if (p < 1) el._scrRaf = requestAnimationFrame(frame);
+      else el._scrRaf = 0;
+    }
+    el._scrRaf = requestAnimationFrame(frame);
+  }
+  window.zehnixScramble = scramble;
+
+  if (!lowTier && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('[data-scramble]').forEach(function (el) {
+      el.dataset.origText = el.textContent.trim();
+      el.addEventListener('pointerenter', function () {
+        scramble(el, el.dataset.origText, 280);
+      }, { passive: true });
+    });
+  }
+
+  /* --- B. Session-Gated 000 -> 100 Obsidian Counter Preloader --- */
+  var pre = document.getElementById('z-preloader');
+  if (pre) {
+    var seen = false;
+    try { seen = sessionStorage.getItem('zehnix-intro-v11') === '1'; } catch (e) {}
+    if (seen || lowTier) {
+      pre.remove();
+    } else {
+      try { sessionStorage.setItem('zehnix-intro-v11', '1'); } catch (e) {}
+      var countEl = document.getElementById('z-pre-count');
+      var wordEl = document.getElementById('z-pre-word');
+      var barEl = document.getElementById('z-pre-bar');
+      var words = ['Design', 'Build', 'Ship'];
+      var t0 = performance.now();
+      var TOTAL = 1120;
+      function tickPre(now) {
+        var p = Math.min(1, (now - t0) / TOTAL);
+        var eased = 1 - Math.pow(1 - p, 3);
+        var num = Math.round(eased * 100);
+        if (countEl) countEl.textContent = String(num).padStart(3, '0');
+        if (barEl) barEl.style.transform = 'scaleX(' + eased.toFixed(3) + ')';
+        if (wordEl) {
+          var wi = Math.min(words.length - 1, Math.floor(p * words.length));
+          if (wordEl.textContent !== words[wi]) wordEl.textContent = words[wi];
+        }
+        if (p < 1) {
+          requestAnimationFrame(tickPre);
+        } else {
+          pre.classList.add('is-done');
+          document.querySelectorAll('[data-scramble-init]').forEach(function (el) {
+            scramble(el, el.dataset.scrambleInit, 520);
+          });
+          setTimeout(function () { if (pre.parentNode) pre.remove(); }, 650);
+        }
+      }
+      requestAnimationFrame(tickPre);
+    }
+  }
+
+  /* --- C. Interactive Cursor & Touch-Reactive Particle Constellation --- */
+  var canvas = document.getElementById('hero-particles');
+  if (!canvas || lowTier) return;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  var hero = canvas.closest('.hero');
+  var w = 0, h = 0, dpr = 1;
+  var particles = [];
+  var isMobile = window.innerWidth < 900;
+  var COUNT = isMobile ? 32 : 56;
+  var LINK_DIST = isMobile ? 96 : 128;
+  var pointer = { x: -9999, y: -9999, active: false };
+  var inView = true;
+  var pRaf = 0;
+
+  function resize() {
+    if (!hero) return;
+    var r = hero.getBoundingClientRect();
+    w = r.width;
+    h = r.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initParticles() {
+    resize();
+    particles = [];
+    for (var i = 0; i < COUNT; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+        r: Math.random() * 1.6 + 0.8,
+        tint: i % 5 === 0 ? 'rgba(20, 184, 166, 0.72)' : (i % 2 === 0 ? 'rgba(196, 181, 253, 0.75)' : 'rgba(237, 231, 246, 0.55)')
+      });
+    }
+  }
+
+  function draw() {
+    pRaf = 0;
+    if (!inView || document.hidden) return;
+    ctx.clearRect(0, 0, w, h);
+
+    for (var i = 0; i < particles.length; i++) {
+      var a = particles[i];
+      if (pointer.active) {
+        var dx = a.x - pointer.x;
+        var dy = a.y - pointer.y;
+        var d2 = dx * dx + dy * dy;
+        var rad = 140;
+        if (d2 < rad * rad && d2 > 1) {
+          var d = Math.sqrt(d2);
+          var f = (1 - d / rad) * 0.85;
+          a.vx += (dx / d) * f * 0.14;
+          a.vy += (dy / d) * f * 0.14;
+        }
+      }
+      a.x += a.vx;
+      a.y += a.vy;
+      a.vx *= 0.992;
+      a.vy *= 0.992;
+      if (Math.abs(a.vx) < 0.08) a.vx += (Math.random() - 0.5) * 0.03;
+      if (Math.abs(a.vy) < 0.08) a.vy += (Math.random() - 0.5) * 0.03;
+
+      if (a.x < -10) a.x = w + 10;
+      else if (a.x > w + 10) a.x = -10;
+      if (a.y < -10) a.y = h + 10;
+      else if (a.y > h + 10) a.y = -10;
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = a.tint;
+      ctx.fill();
+
+      for (var j = i + 1; j < particles.length; j++) {
+        var b = particles[j];
+        var lx = a.x - b.x;
+        var ly = a.y - b.y;
+        var ld2 = lx * lx + ly * ly;
+        if (ld2 < LINK_DIST * LINK_DIST) {
+          var alpha = (1 - Math.sqrt(ld2) / LINK_DIST) * 0.19;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = 'rgba(167, 139, 250, ' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+    pRaf = requestAnimationFrame(draw);
+  }
+
+  function wakeP() {
+    if (!pRaf && inView && !document.hidden) pRaf = requestAnimationFrame(draw);
+  }
+
+  initParticles();
+  wakeP();
+
+  if (hero) {
+    hero.addEventListener('pointermove', function (ev) {
+      var r = hero.getBoundingClientRect();
+      pointer.x = ev.clientX - r.left;
+      pointer.y = ev.clientY - r.top;
+      pointer.active = true;
+    }, { passive: true });
+    hero.addEventListener('pointerleave', function () {
+      pointer.active = false;
+    }, { passive: true });
+  }
+
+  var rTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(rTimer);
+    rTimer = setTimeout(resize, 160);
+  }, { passive: true });
+
+  if ('IntersectionObserver' in window && hero) {
+    var pio = new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      if (inView) wakeP();
+    }, { rootMargin: '60px' });
+    pio.observe(hero);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) wakeP();
   });
 })();
 </script>

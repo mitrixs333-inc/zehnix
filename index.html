@@ -676,7 +676,11 @@
       gap: 1.35rem;
     }
     .story .steps { min-height: 11.5rem; }
-    .story-stage { width: 100%; aspect-ratio: 16 / 11; }
+    .story-stage { width: 100%; aspect-ratio: 4 / 3; min-height: 252px; padding: 1.05rem 1.1rem; }
+    .story-scene-stack { margin-top: 0.7rem; }
+    .lab-grid-viz { max-width: 100%; gap: 0.5rem; }
+    .lab-tile { padding: 0.58rem 0.68rem; border-radius: 12px; font-size: 0.64rem; line-height: 1.3; }
+    .lab-tile strong { font-size: 0.84rem; margin-bottom: 0.1rem; }
   }
   .lite .story, .reduce .story, .no-js .story { height: auto; grid-template-columns: 1fr; padding: 4.5rem var(--pad); }
   .lite .story .steps, .reduce .story .steps, .no-js .story .steps { min-height: 0; display: grid; gap: 2rem; }
@@ -1163,7 +1167,7 @@
     color: var(--muted);
     margin-bottom: 1rem;
   }
-  .status-pill-text::after { content: " • v11"; }
+  .status-pill-text::after { content: " • v12"; }
   @media (max-width: 480px) { .status-pill-text::after { content: ""; } }
 
   /* === v8 Seamless Video & 3D Atmosphere === */
@@ -1457,115 +1461,6 @@
     to { transform: translate3d(-50%, 0, 0); }
   }
 
-  /* 7. Motion & R&D Reel (AXON Live Video Studies) */
-  .reel-sec {
-    padding: clamp(4.5rem, 9vh, 6.75rem) var(--pad);
-    border-top: 1px solid var(--border);
-  }
-  @media (min-width: 1280px) {
-    .reel-sec { padding-inline: max(var(--pad), calc((100vw - 1400px) / 2)); }
-  }
-  .reel-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1rem;
-    margin-bottom: 2.1rem;
-  }
-  .reel-head p.reel-sub {
-    color: var(--muted);
-    max-width: 38ch;
-    font-size: 0.95rem;
-  }
-  .reel-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.15rem;
-  }
-  @media (max-width: 899px) {
-    .reel-grid { grid-template-columns: 1fr; gap: 1rem; }
-  }
-  .reel-card {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    border-radius: 22px;
-    overflow: hidden;
-    background: #120C1F;
-    border: 1px solid rgba(167, 139, 250, 0.22);
-    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 1.1rem 1.2rem;
-    transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .reel-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(196, 181, 253, 0.55);
-      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.58), 0 0 36px rgba(109, 40, 217, 0.22);
-    }
-    .reel-card:hover .reel-vid { transform: scale(1.045); }
-  }
-  .reel-vid {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    z-index: 0;
-    pointer-events: none;
-    transform: scale(1.01);
-    transition: transform 0.7s var(--ease-out), opacity 0.35s linear;
-  }
-  .reel-vid.is-playing { opacity: var(--v-fade, 0.78); transition: transform 0.7s var(--ease-out); }
-  .lite .reel-vid, .reduce .reel-vid { display: none; }
-  .reel-scrim {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(11, 7, 19, 0.5) 0%, rgba(11, 7, 19, 0.12) 45%, rgba(11, 7, 19, 0.84) 100%);
-  }
-  .reel-top, .reel-meta {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .reel-index {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    color: rgba(237, 231, 246, 0.82);
-    padding: 0.24rem 0.56rem;
-    border-radius: 999px;
-    background: rgba(11, 7, 19, 0.55);
-    border: 1px solid rgba(237, 231, 246, 0.16);
-  }
-  .reel-meta h3 {
-    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-    letter-spacing: -0.02em;
-    line-height: 1.08;
-  }
-  .reel-meta h3 em {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 400;
-    color: #C4B5FD;
-    font-size: 1.12em;
-  }
-  .reel-tag {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--teal);
-  }
 
   /* Subtle hero orbit meta fixed monospace width to avoid scramble jitter */
   .hero-orbit-meta span { display: inline-block; min-width: 9ch; }
@@ -1778,50 +1673,6 @@
     <p class="empty-state" id="empty-state" hidden>No items in this category yet — check back soon.</p>
   </section>
 
-  <section class="reel-sec" id="lab" aria-label="Motion studies">
-    <div class="reel-head">
-      <div>
-        <p class="eyebrow" data-reveal>02 // Motion Studies</p>
-        <h2 class="split" data-split>Inside the <span class="serif-accent">lab</span></h2>
-      </div>
-      <p class="reel-sub" data-reveal>Ambient shaders, optical glass loops, and GPU-composited motion tests running cleanly at 60fps.</p>
-    </div>
-    <div class="reel-grid">
-      <article class="reel-card" data-reveal>
-        <video class="reel-vid" data-bg-src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/facet-glass-hero.mp4" autoplay loop muted playsinline preload="none" aria-hidden="true"></video>
-        <div class="reel-scrim" aria-hidden="true"></div>
-        <div class="reel-top">
-          <span class="reel-index">01 / STUDY</span>
-          <span class="reel-tag">WebGL Glass</span>
-        </div>
-        <div class="reel-meta">
-          <h3>Prism <em>shell</em></h3>
-        </div>
-      </article>
-      <article class="reel-card" data-reveal>
-        <video class="reel-vid" data-bg-src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/stellarmind-hero.mp4" autoplay loop muted playsinline preload="none" aria-hidden="true"></video>
-        <div class="reel-scrim" aria-hidden="true"></div>
-        <div class="reel-top">
-          <span class="reel-index">02 / STUDY</span>
-          <span class="reel-tag">Shader Loop</span>
-        </div>
-        <div class="reel-meta">
-          <h3>Nebular <em>loop</em></h3>
-        </div>
-      </article>
-      <article class="reel-card" data-reveal>
-        <video class="reel-vid" data-bg-src="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/oraciteslArea.mp4" autoplay loop muted playsinline preload="none" aria-hidden="true"></video>
-        <div class="reel-scrim" aria-hidden="true"></div>
-        <div class="reel-top">
-          <span class="reel-index">03 / STUDY</span>
-          <span class="reel-tag">Spatial Field</span>
-        </div>
-        <div class="reel-meta">
-          <h3>Lattices <em>zone</em></h3>
-        </div>
-      </article>
-    </div>
-  </section>
 
   <section class="stack" id="standards">
     <div class="stack-head">
@@ -2268,7 +2119,6 @@
   var FADE = 0.85;
 
   function baseOpacity(v) {
-    if (v.classList.contains('reel-vid')) return 0.80;
     if (v.classList.contains('hero-video-bg')) return window.innerWidth <= 899 ? 0.36 : 0.48;
     if (v.classList.contains('stage-video-bg')) return 0.36;
     return 0.32;
@@ -2420,11 +2270,11 @@
   var pre = document.getElementById('z-preloader');
   if (pre) {
     var seen = false;
-    try { seen = sessionStorage.getItem('zehnix-intro-v11') === '1'; } catch (e) {}
+    try { seen = sessionStorage.getItem('zehnix-intro-v12') === '1'; } catch (e) {}
     if (seen || lowTier) {
       pre.remove();
     } else {
-      try { sessionStorage.setItem('zehnix-intro-v11', '1'); } catch (e) {}
+      try { sessionStorage.setItem('zehnix-intro-v12', '1'); } catch (e) {}
       var countEl = document.getElementById('z-pre-count');
       var wordEl = document.getElementById('z-pre-word');
       var barEl = document.getElementById('z-pre-bar');

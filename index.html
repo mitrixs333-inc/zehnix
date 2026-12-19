@@ -1162,8 +1162,81 @@
     color: var(--muted);
     margin-bottom: 1rem;
   }
-  .status-pill-text::after { content: " • v7"; }
+  .status-pill-text::after { content: " • v8"; }
   @media (max-width: 480px) { .status-pill-text::after { content: ""; } }
+
+  /* === MotionSites v8 Seamless Video & 3D Atmosphere === */
+  .hero-video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: screen;
+    filter: saturate(1.15) contrast(1.05);
+    transition: opacity 0.9s var(--ease-out);
+    mask-image: radial-gradient(ellipse 88% 82% at 62% 48%, rgba(0,0,0,0.95) 20%, transparent 92%);
+    -webkit-mask-image: radial-gradient(ellipse 88% 82% at 62% 48%, rgba(0,0,0,0.95) 20%, transparent 92%);
+  }
+  .hero-video-bg.is-playing { opacity: 0.48; }
+  .hero-video-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(11,7,19,0.55) 0%, transparent 26%, transparent 68%, var(--bg) 100%),
+      radial-gradient(ellipse 68% 60% at 22% 52%, rgba(11,7,19,0.68), transparent 72%);
+  }
+  @media (max-width: 899px) {
+    .hero-video-bg.is-playing { opacity: 0.36; }
+    .hero-video-bg {
+      mask-image: radial-gradient(ellipse 95% 65% at 50% 28%, rgba(0,0,0,0.95) 15%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse 95% 65% at 50% 28%, rgba(0,0,0,0.95) 15%, transparent 92%);
+    }
+  }
+  .stage-video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: screen;
+    transition: opacity 0.9s var(--ease-out);
+  }
+  .stage-video-bg.is-playing { opacity: 0.28; }
+  .story-stage > *:not(.stage-video-bg) { position: relative; z-index: 2; }
+  .card-video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: screen;
+    transition: opacity 0.9s var(--ease-out);
+  }
+  .card-video-bg.is-playing { opacity: 0.32; }
+  .p-preview-box > *:not(.card-video-bg):not(.card-video-tint) { position: relative; z-index: 2; }
+  .card-video-tint {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(160deg, rgba(220, 38, 38, 0.24), rgba(11, 7, 19, 0.72));
+  }
+  .lite .hero-video-bg, .reduce .hero-video-bg,
+  .lite .stage-video-bg, .reduce .stage-video-bg,
+  .lite .card-video-bg, .reduce .card-video-bg { display: none; }
 </style>
 </head>
 <body>
@@ -1210,6 +1283,8 @@
 
 <main id="main">
   <section class="hero" id="top">
+    <video class="hero-video-bg" data-bg-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260806_133255_956f653f-5d80-4b06-abd5-0f46c98b60fa.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="hero-video-vignette" aria-hidden="true"></div>
     <div class="hero-grid-bg" aria-hidden="true"></div>
 
     <div class="hero-copy">
@@ -1271,6 +1346,7 @@
     </div>
 
     <div class="story-stage" aria-hidden="true">
+      <video class="stage-video-bg" data-bg-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_135039_b04d00db-6ee2-4e2a-a7f5-b2dfd3d24fd2.mp4" autoplay loop muted playsinline preload="none" aria-hidden="true"></video>
       <div>
         <div class="story-stage-top">
           <span id="story-index">CHAPTER 01 / 03</span>
@@ -1439,6 +1515,13 @@
       box.appendChild(vid);
       return box;
     }
+    var cv = document.createElement('video');
+    cv.className = 'card-video-bg';
+    cv.dataset.bgSrc = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260423_084718_72a17915-4964-4059-afcd-22d59399b72e.mp4';
+    cv.autoplay = true; cv.loop = true; cv.muted = true; cv.playsInline = true; cv.preload = 'none';
+    cv.setAttribute('aria-hidden', 'true');
+    var ct = el('div', 'card-video-tint');
+    box.append(cv, ct);
     var bar = el('div', 'mini-bar');
     var dots = el('div', 'mini-dots');
     dots.append(el('i'), el('i'), el('i'));
@@ -1742,6 +1825,40 @@
 
   document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  if (root.classList.contains('lite') || root.classList.contains('reduce')) return;
+  function arm(v) {
+    if (v.dataset.armed) return;
+    v.dataset.armed = '1';
+    var src = v.dataset.bgSrc;
+    if (!src) return;
+    v.src = src;
+    v.addEventListener('canplay', function () {
+      v.classList.add('is-playing');
+      var p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }, { once: true });
+    v.load();
+  }
+  var vids = Array.prototype.slice.call(document.querySelectorAll('video[data-bg-src]'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          arm(en.target);
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '250px' });
+    vids.forEach(function (v) { io.observe(v); });
+  } else {
+    vids.forEach(arm);
+  }
 })();
 </script>
 </body>

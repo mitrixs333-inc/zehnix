@@ -116,7 +116,7 @@ export function initHero3D(container, fallbackEl, opts = {}) {
 
   const loader = new GLTFLoader();
   loader.load(
-    opts.modelUrl || '/assets/z_core_hero_v4.glb',
+    opts.modelUrl || '/assets/z_core_hero_v5.glb',
     (gltf) => {
       const root = gltf.scene;
       const box = new THREE.Box3().setFromObject(root);
@@ -139,29 +139,32 @@ export function initHero3D(container, fallbackEl, opts = {}) {
           var key = matName + ' ' + n + ' ' + ((child.parent && child.parent.name) || '').toLowerCase();
 
           if (key.includes('platinum') && !key.includes('obsidian')) {
-            // Crisp #EDE7F6 platinum matching the official logo — zero grey dimming at rest!
-            child.material.color.set(0xf4effd);
-            child.material.metalness = 0.12;
-            child.material.roughness = 0.32;
+            // Match exact original #EDE7F6 brand platinum — zero grey tint from any angle
+            child.material.color.set(0xede7f6);
+            child.material.metalness = 0.04;
+            child.material.roughness = 0.42;
             child.material.emissive.set(0xede7f6);
-            child.material.emissiveIntensity = 0.34;
-            child.material.envMapIntensity = 0.9;
+            child.material.emissiveIntensity = 0.50;
+            child.material.envMapIntensity = 0.65;
           } else if (key.includes('obsidian_frame')) {
-            child.material.color.set(0x160f28);
-            child.material.metalness = 0.55;
-            child.material.roughness = 0.38;
+            // Exact #0B0713 obsidian backing inside the upper cutout window
+            child.material.color.set(0x0b0713);
+            child.material.metalness = 0.2;
+            child.material.roughness = 0.45;
+            child.material.emissive.set(0x0b0713);
+            child.material.emissiveIntensity = 0.15;
           } else if (key.includes('lavender_slash') || key.includes('z_slash')) {
             child.material.color.set(0xc4b5fd);
             child.material.emissive.set(0xc4b5fd);
-            child.material.emissiveIntensity = 0.85;
-            child.material.metalness = 0.1;
+            child.material.emissiveIntensity = 0.92;
+            child.material.metalness = 0.05;
             child.material.roughness = 0.22;
           } else if (key.includes('violet_core') || key.includes('z_prism')) {
-            child.material.color.set(0x9061f9);
+            child.material.color.set(0x8b5cf6);
             child.material.emissive.set(0x7c3aed);
             child.material.emissiveIntensity = 0.95;
-            child.material.metalness = 0.2;
-            child.material.roughness = 0.18;
+            child.material.metalness = 0.15;
+            child.material.roughness = 0.20;
           } else {
             child.material.envMapIntensity = 1.2;
           }

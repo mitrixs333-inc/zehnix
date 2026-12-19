@@ -512,7 +512,19 @@
   }
 
   /* PINNED CRAFT STORY WITH CROSSFADING LIVE UI MOCKUPS */
+  .story-pin-wrap {
+    position: relative;
+    height: 225svh;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 899px) {
+    .story-pin-wrap { height: 205svh; }
+  }
+  .lite .story-pin-wrap, .reduce .story-pin-wrap, .no-js .story-pin-wrap { height: auto; }
+
   .story {
+    position: sticky;
+    top: 0;
     height: 100svh;
     overflow: hidden;
     display: grid;
@@ -520,7 +532,6 @@
     align-items: center;
     gap: clamp(1.5rem, 5vw, 5rem);
     padding: 5rem var(--pad);
-    border-top: 1px solid var(--border);
   }
   .story .steps { position: relative; min-height: 15.5rem; }
   .story .step { position: absolute; inset: 0 auto auto 0; max-width: 40ch; will-change: transform, opacity; }
@@ -1024,6 +1035,7 @@
     <p class="statement" data-words>Every tool built under Zehnix follows one rule: fast on real devices, private by default, and genuinely useful.</p>
   </section>
 
+  <div class="story-pin-wrap" id="craft-wrap">
   <section class="story" id="craft">
     <div class="steps">
       <article class="step">
@@ -1083,6 +1095,7 @@
       </div>
     </div>
   </section>
+  </div>
 
   <section class="projects-sec" id="work">
     <div class="projects-head">
@@ -1312,12 +1325,12 @@
 
   // Lazy-load 3D Z-Core GLB ONLY on full-tier devices
   if (!isReducedOrLite) {
-    import('/hero-3d.js?v=6').then(function (mod) {
+    import('/hero-3d.js?v=7').then(function (mod) {
       if (mod && typeof mod.initHero3D === 'function') {
         hero3D = mod.initHero3D(
           document.getElementById('hero-3d-canvas'),
           document.getElementById('hero-3d-fallback'),
-          { modelUrl: '/assets/z_core_hero_v4.glb' }
+          { modelUrl: '/assets/z_core_hero_v5.glb' }
         );
       }
     }).catch(function () { /* Stay on crisp SVG fallback */ });
@@ -1349,7 +1362,7 @@
     a.addEventListener('click', function (e) {
       var id = a.getAttribute('href');
       if (id === '#main') return;
-      var target = id === '#top' ? document.body : document.querySelector(id);
+      var target = id === '#top' ? document.body : (id === '#craft' ? document.getElementById('craft-wrap') : document.querySelector(id));
       if (!target) return;
       e.preventDefault();
       if (lenis) {
@@ -1430,14 +1443,11 @@
     var tl = gsap.timeline({
       defaults: { ease: 'power1.inOut' },
       scrollTrigger: {
-        trigger: '.story',
+        trigger: '#craft-wrap',
         start: 'top top',
-        end: desktop ? '+=135%' : '+=110%',
-        pin: true,
-        pinSpacing: true,
-        scrub: desktop ? 0.45 : 0.65,
-        anticipatePin: 0,
-        fastScrollEnd: true,
+        end: 'bottom bottom',
+        pin: false,
+        scrub: desktop ? 0.35 : 0.5,
         onUpdate: function (self) {
           var idx = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
           setChapter(idx);

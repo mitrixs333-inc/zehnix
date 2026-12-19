@@ -1162,7 +1162,7 @@
     color: var(--muted);
     margin-bottom: 1rem;
   }
-  .status-pill-text::after { content: " • v8"; }
+  .status-pill-text::after { content: " • v9"; }
   @media (max-width: 480px) { .status-pill-text::after { content: ""; } }
 
   /* === MotionSites v8 Seamless Video & 3D Atmosphere === */
@@ -1178,11 +1178,11 @@
     z-index: 0;
     mix-blend-mode: screen;
     filter: saturate(1.15) contrast(1.05);
-    transition: opacity 0.9s var(--ease-out);
+    transition: opacity 0.35s linear;
     mask-image: radial-gradient(ellipse 88% 82% at 62% 48%, rgba(0,0,0,0.95) 20%, transparent 92%);
     -webkit-mask-image: radial-gradient(ellipse 88% 82% at 62% 48%, rgba(0,0,0,0.95) 20%, transparent 92%);
   }
-  .hero-video-bg.is-playing { opacity: 0.48; }
+  .hero-video-bg.is-playing { opacity: var(--v-fade, 0.48); }
   .hero-video-vignette {
     position: absolute;
     inset: 0;
@@ -1193,7 +1193,7 @@
       radial-gradient(ellipse 68% 60% at 22% 52%, rgba(11,7,19,0.68), transparent 72%);
   }
   @media (max-width: 899px) {
-    .hero-video-bg.is-playing { opacity: 0.36; }
+    .hero-video-bg.is-playing { opacity: var(--v-fade, 0.36); }
     .hero-video-bg {
       mask-image: radial-gradient(ellipse 95% 65% at 50% 28%, rgba(0,0,0,0.95) 15%, transparent 92%);
       -webkit-mask-image: radial-gradient(ellipse 95% 65% at 50% 28%, rgba(0,0,0,0.95) 15%, transparent 92%);
@@ -1201,17 +1201,20 @@
   }
   .stage-video-bg {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: -8%;
+    width: 116%;
+    height: 116%;
     object-fit: cover;
+    object-position: center;
+    transform: scale(1.38);
+    transform-origin: center;
     opacity: 0;
     pointer-events: none;
     z-index: 0;
     mix-blend-mode: screen;
-    transition: opacity 0.9s var(--ease-out);
+    transition: opacity 0.45s linear;
   }
-  .stage-video-bg.is-playing { opacity: 0.28; }
+  .stage-video-bg.is-playing { opacity: var(--v-fade, 0.36); }
   .story-stage > *:not(.stage-video-bg) { position: relative; z-index: 2; }
   .card-video-bg {
     position: absolute;
@@ -1223,9 +1226,9 @@
     pointer-events: none;
     z-index: 0;
     mix-blend-mode: screen;
-    transition: opacity 0.9s var(--ease-out);
+    transition: opacity 0.35s linear;
   }
-  .card-video-bg.is-playing { opacity: 0.32; }
+  .card-video-bg.is-playing { opacity: var(--v-fade, 0.32); }
   .p-preview-box > *:not(.card-video-bg):not(.card-video-tint) { position: relative; z-index: 2; }
   .card-video-tint {
     position: absolute;
@@ -1832,6 +1835,37 @@
 (function () {
   var root = document.documentElement;
   if (root.classList.contains('lite') || root.classList.contains('reduce')) return;
+  function attachFadeLoop(v) {
+    var baseOp = v.classList.contains('hero-video-bg')
+      ? (window.innerWidth <= 899 ? 0.36 : 0.48)
+      : v.classList.contains('stage-video-bg') ? 0.36 : 0.32;
+    var FADE = 0.85;
+    v.loop = false;
+    function tick() {
+      if (!v.paused && v.duration && isFinite(v.duration)) {
+        var t = v.currentTime;
+        var rem = v.duration - t;
+        var k = 1;
+        if (t < FADE) k = t / FADE;
+        else if (rem < FADE) k = Math.max(0, rem / FADE);
+        v.style.setProperty('--v-fade', (baseOp * k).toFixed(3));
+        if (rem <= 0.14) {
+          v.style.setProperty('--v-fade', '0');
+          v.currentTime = 0.02;
+          var p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    v.addEventListener('ended', function () {
+      v.style.setProperty('--v-fade', '0');
+      v.currentTime = 0.02;
+      var p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    });
+    requestAnimationFrame(tick);
+  }
   function arm(v) {
     if (v.dataset.armed) return;
     v.dataset.armed = '1';
@@ -1842,6 +1876,7 @@
       v.classList.add('is-playing');
       var p = v.play();
       if (p && typeof p.catch === 'function') p.catch(function () {});
+      attachFadeLoop(v);
     }, { once: true });
     v.load();
   }

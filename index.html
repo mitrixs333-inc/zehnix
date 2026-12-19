@@ -1312,7 +1312,7 @@
 
   // Lazy-load 3D Z-Core GLB ONLY on full-tier devices
   if (!isReducedOrLite) {
-    import('/hero-3d.js?v=5').then(function (mod) {
+    import('/hero-3d.js?v=6').then(function (mod) {
       if (mod && typeof mod.initHero3D === 'function') {
         hero3D = mod.initHero3D(
           document.getElementById('hero-3d-canvas'),
@@ -1333,7 +1333,7 @@
 
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ force3D: true });
-  ScrollTrigger.config({ ignoreMobileResize: true });
+  ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' });
 
   var hasFinePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var lenis = null;
@@ -1428,14 +1428,16 @@
 
     gsap.set(steps.slice(1), { autoAlpha: 0, y: stepOffset });
     var tl = gsap.timeline({
-      defaults: { ease: 'none' },
+      defaults: { ease: 'power1.inOut' },
       scrollTrigger: {
         trigger: '.story',
         start: 'top top',
-        end: desktop ? '+=125%' : '+=105%',
+        end: desktop ? '+=135%' : '+=110%',
         pin: true,
-        scrub: smoothScrub,
-        anticipatePin: 1,
+        pinSpacing: true,
+        scrub: desktop ? 0.45 : 0.65,
+        anticipatePin: 0,
+        fastScrollEnd: true,
         onUpdate: function (self) {
           var idx = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
           setChapter(idx);
@@ -1444,8 +1446,8 @@
     });
     steps.forEach(function (step, i) {
       if (i === 0) return;
-      tl.to(steps[i - 1], { autoAlpha: 0, y: -stepOffset, duration: 0.4 }, i - 0.45)
-        .fromTo(step, { autoAlpha: 0, y: stepOffset }, { autoAlpha: 1, y: 0, duration: 0.4 }, i - 0.2);
+      tl.to(steps[i - 1], { autoAlpha: 0, y: -stepOffset, duration: 0.55 }, i - 0.55)
+        .fromTo(step, { autoAlpha: 0, y: stepOffset }, { autoAlpha: 1, y: 0, duration: 0.55 }, i - 0.35);
     });
 
     // Horizontal rail activates ONLY when 4+ projects need scrolling

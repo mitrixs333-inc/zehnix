@@ -18,7 +18,7 @@ export function initHero3D(container, fallbackEl, opts = {}) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(dpr);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.24;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
 
@@ -26,43 +26,60 @@ export function initHero3D(container, fallbackEl, opts = {}) {
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
   camera.position.set(0, 0, 5.25);
 
-  // Polished dark-studio 3-point + rim lighting
-  scene.add(new THREE.HemisphereLight(0xf6f3ff, 0x100820, 0.95));
+  // Balanced frontal + rim studio lighting so platinum #EDE7F6 reads true AT REST
+  scene.add(new THREE.HemisphereLight(0xfaf7ff, 0x18102c, 1.35));
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 2.35);
-  keyLight.position.set(3.4, 4.2, 5.2);
-  scene.add(keyLight);
+  const frontKey = new THREE.DirectionalLight(0xf7f4ff, 2.2);
+  frontKey.position.set(0.6, 1.8, 5.8);
+  scene.add(frontKey);
 
-  const fillLight = new THREE.DirectionalLight(0xd8ccf9, 0.85);
-  fillLight.position.set(-4.0, 1.8, 3.0);
-  scene.add(fillLight);
+  const topRightSpec = new THREE.DirectionalLight(0xffffff, 1.45);
+  topRightSpec.position.set(3.6, 4.2, 4.4);
+  scene.add(topRightSpec);
 
-  const accentLight = new THREE.PointLight(0x7c3aed, 14, 12, 1.6);
+  const fillLeft = new THREE.DirectionalLight(0xd8ccf9, 0.95);
+  fillLeft.position.set(-4.2, 1.2, 3.4);
+  scene.add(fillLeft);
+
+  const accentLight = new THREE.PointLight(0x7c3aed, 12, 12, 1.5);
   accentLight.position.set(-2.4, -1.8, 2.8);
   scene.add(accentLight);
 
-  const rimLight = new THREE.PointLight(0x14b8a6, 12, 12, 1.6);
-  rimLight.position.set(2.8, 2.4, -2.5);
+  const rimLight = new THREE.PointLight(0x14b8a6, 11, 12, 1.5);
+  rimLight.position.set(2.8, 2.2, -2.5);
   scene.add(rimLight);
 
-  // Procedural studio reflection map (zero external HDR download)
+  // Procedural studio softbox environment (frontal panel keeps Z bright straight-on!)
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x0b0713);
-  const panelGeo = new THREE.PlaneGeometry(8, 8);
-  const p1 = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xf1ecff }));
-  p1.position.set(5, 6, 4);
-  p1.lookAt(0, 0, 0);
-  envScene.add(p1);
-  const p2 = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0x6d28d9 }));
-  p2.position.set(-6, -3, 3);
-  p2.lookAt(0, 0, 0);
-  envScene.add(p2);
-  const p3 = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0x14b8a6 }));
-  p3.position.set(4, 2, -6);
-  p3.lookAt(0, 0, 0);
-  envScene.add(p3);
-  const envRT = pmrem.fromScene(envScene, 0.04);
+  envScene.background = new THREE.Color(0x1c1430);
+  const panelGeo = new THREE.PlaneGeometry(9, 9);
+
+  // Main frontal softbox directly behind camera so front bevels & face reflect crisp platinum
+  const pFront = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xf4effc }));
+  pFront.position.set(0, 1.2, 6.2);
+  pFront.lookAt(0, 0, 0);
+  envScene.add(pFront);
+
+  // Upper-right specular accent panel
+  const pSpec = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  pSpec.position.set(5.5, 5.5, 3.5);
+  pSpec.lookAt(0, 0, 0);
+  envScene.add(pSpec);
+
+  // Left violet bounce panel
+  const pViolet = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0x7c3aed }));
+  pViolet.position.set(-6, -2, 3);
+  pViolet.lookAt(0, 0, 0);
+  envScene.add(pViolet);
+
+  // Rear teal rim panel
+  const pTeal = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0x14b8a6 }));
+  pTeal.position.set(4, 2, -6);
+  pTeal.lookAt(0, 0, 0);
+  envScene.add(pTeal);
+
+  const envRT = pmrem.fromScene(envScene, 0.045);
   scene.environment = envRT.texture;
   pmrem.dispose();
 
@@ -83,7 +100,7 @@ export function initHero3D(container, fallbackEl, opts = {}) {
     color: 0xa78bfa,
     size: 0.028,
     transparent: true,
-    opacity: 0.45,
+    opacity: 0.48,
     depthWrite: false
   });
   const particles = new THREE.Points(pGeo, pMat);
@@ -101,13 +118,12 @@ export function initHero3D(container, fallbackEl, opts = {}) {
   loader.load(
     opts.modelUrl || '/assets/z_core_hero_v4.glb',
     (gltf) => {
-      // Baked upright facing +Z directly in Sculta with upper cutout + lavender slash
       const root = gltf.scene;
       const box = new THREE.Box3().setFromObject(root);
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = 2.76 / maxDim;
+      const scale = 2.78 / maxDim;
       root.scale.setScalar(scale);
       root.position.sub(center.multiplyScalar(scale));
 
@@ -117,13 +133,43 @@ export function initHero3D(container, fallbackEl, opts = {}) {
         if (n.includes('halo_outer')) haloOuter = child;
         if (n.includes('halo_accent')) haloAccent = child;
         if (n.includes('z_prism')) prismMesh = child;
+
         if (child.material && child.material.isMeshStandardMaterial) {
-          child.material.envMapIntensity = 1.32;
+          var matName = (child.material.name || '').toLowerCase();
+          var key = matName + ' ' + n + ' ' + ((child.parent && child.parent.name) || '').toLowerCase();
+
+          if (key.includes('platinum') && !key.includes('obsidian')) {
+            // Crisp #EDE7F6 platinum matching the official logo — zero grey dimming at rest!
+            child.material.color.set(0xf4effd);
+            child.material.metalness = 0.12;
+            child.material.roughness = 0.32;
+            child.material.emissive.set(0xede7f6);
+            child.material.emissiveIntensity = 0.34;
+            child.material.envMapIntensity = 0.9;
+          } else if (key.includes('obsidian_frame')) {
+            child.material.color.set(0x160f28);
+            child.material.metalness = 0.55;
+            child.material.roughness = 0.38;
+          } else if (key.includes('lavender_slash') || key.includes('z_slash')) {
+            child.material.color.set(0xc4b5fd);
+            child.material.emissive.set(0xc4b5fd);
+            child.material.emissiveIntensity = 0.85;
+            child.material.metalness = 0.1;
+            child.material.roughness = 0.22;
+          } else if (key.includes('violet_core') || key.includes('z_prism')) {
+            child.material.color.set(0x9061f9);
+            child.material.emissive.set(0x7c3aed);
+            child.material.emissiveIntensity = 0.95;
+            child.material.metalness = 0.2;
+            child.material.roughness = 0.18;
+          } else {
+            child.material.envMapIntensity = 1.2;
+          }
         }
       });
 
       pivot.add(root);
-      pivot.rotation.set(0.06, -0.18, 0.0);
+      pivot.rotation.set(0.05, -0.14, 0.0);
       loaded = true;
       container.classList.add('is-ready');
       if (fallbackEl) fallbackEl.classList.add('is-hidden');
@@ -146,8 +192,8 @@ export function initHero3D(container, fallbackEl, opts = {}) {
   ro.observe(container);
 
   // Subtle pointer follow + direct touch/mouse drag-to-tilt with spring return
-  let baseRX = 0.05;
-  let baseRY = -0.16;
+  let baseRX = 0.04;
+  let baseRY = -0.14;
   let followRX = 0;
   let followRY = 0;
   let dragRX = 0;
@@ -182,7 +228,6 @@ export function initHero3D(container, fallbackEl, opts = {}) {
       dragRX = Math.max(-0.65, Math.min(0.65, dragStartRX + dy * 0.0065));
       return;
     }
-    // Gentle follow even on coarse touch moves inside hero
     const nx = (e.clientX / window.innerWidth) * 2 - 1;
     const ny = (e.clientY / window.innerHeight) * 2 - 1;
     followRY = nx * 0.28;
@@ -225,14 +270,13 @@ export function initHero3D(container, fallbackEl, opts = {}) {
 
     const t = clock.getElapsedTime();
 
-    // Gently spring drag offsets back to rest when released
     if (!isDragging) {
       dragRX *= 0.94;
       dragRY *= 0.94;
     }
 
     const goalRX = baseRX + followRX + dragRX + Math.sin(t * 0.72) * 0.04 + scrollProgress * 0.22;
-    const goalRY = baseRY + followRY + dragRY + Math.sin(t * 0.45) * 0.11 + scrollProgress * 0.45;
+    const goalRY = baseRY + followRY + dragRY + Math.sin(t * 0.45) * 0.10 + scrollProgress * 0.45;
     currRX += (goalRX - currRX) * 0.09;
     currRY += (goalRY - currRY) * 0.09;
 

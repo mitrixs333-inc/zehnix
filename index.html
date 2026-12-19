@@ -264,13 +264,17 @@
     pointer-events: auto;
     display: flex;
     align-items: center;
-    gap: 0.2rem;
-    padding: 0.34rem;
+    justify-content: center;
+    gap: 0.16rem;
+    padding: 0.3rem;
     border-radius: 999px;
     background: rgba(13, 9, 24, 0.97);
     border: 1px solid var(--border-strong);
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58);
-    max-width: 100%;
+    width: fit-content;
+    max-width: calc(100vw - 1.25rem);
+    overflow: hidden;
+    box-sizing: border-box;
   }
   @media (hover: hover) and (pointer: fine) {
     .dock {
@@ -301,8 +305,14 @@
     transition: background 0.4s var(--ease-out), color 0.2s;
   }
   .dock a.dock-cta:hover { background: var(--active-accent); color: var(--bg); }
-  @media (max-width: 420px) {
-    .dock a { padding: 0.45rem 0.62rem; font-size: 0.78rem; }
+  @media (max-width: 480px) {
+    .dock { gap: 0.08rem; padding: 0.24rem; }
+    .dock a { padding: 0.38rem 0.52rem; font-size: 0.73rem; min-height: 38px; flex: 0 1 auto; }
+    .dock a.dock-cta { padding: 0.38rem 0.72rem; }
+  }
+  @media (max-width: 360px) {
+    .dock a { padding: 0.36rem 0.4rem; font-size: 0.68rem; }
+    .dock a.dock-cta { padding: 0.36rem 0.58rem; }
   }
 
   /* Typography */
@@ -623,14 +633,25 @@
 
   @media (max-width: 899px) {
     .story {
+      height: auto;
       grid-template-columns: 1fr;
-      grid-template-rows: auto 1fr;
-      align-content: center;
-      padding: 5.25rem var(--pad) 5.5rem;
-      gap: 1.5rem;
+      padding: 4.5rem var(--pad);
+      gap: 1.75rem;
     }
-    .story .steps { min-height: 11.5rem; }
-    .story-stage { width: 100%; aspect-ratio: 16 / 11; }
+    .story .steps { min-height: 0; display: grid; gap: 1.15rem; }
+    .story .step {
+      position: static;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+      padding: 1.25rem;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(24, 17, 42, 0.94), rgba(11, 7, 19, 0.98));
+      border: 1px solid var(--border-strong);
+    }
+    .story .step h3 { font-size: 1.45rem; margin: 0.4rem 0 0.5rem; }
+    .story-stage { width: 100%; aspect-ratio: 16 / 10; order: -1; }
+    .story-stage-top { font-size: 0.68rem; }
   }
   .lite .story, .reduce .story, .no-js .story { height: auto; grid-template-columns: 1fr; padding: 4.5rem var(--pad); }
   .lite .story .steps, .reduce .story .steps, .no-js .story .steps { min-height: 0; display: grid; gap: 2rem; }
@@ -1276,12 +1297,12 @@
 
   // Lazy-load 3D Z-Core GLB ONLY on full-tier devices
   if (!isReducedOrLite) {
-    import('/hero-3d.js').then(function (mod) {
+    import('/hero-3d.js?v=3').then(function (mod) {
       if (mod && typeof mod.initHero3D === 'function') {
         hero3D = mod.initHero3D(
           document.getElementById('hero-3d-canvas'),
           document.getElementById('hero-3d-fallback'),
-          { modelUrl: '/assets/z_core_hero.glb' }
+          { modelUrl: '/assets/z_core_hero_v3.glb' }
         );
       }
     }).catch(function () { /* Stay on crisp SVG fallback */ });
@@ -1377,40 +1398,53 @@
       });
     });
 
-    // Crossfading Craft Chapter Story
+    // Crossfading Craft Chapter Story (Desktop: snappy short pin; Mobile: zero stuck pin + live auto-cycling visual + tappable cards)
     var steps = gsap.utils.toArray('.story .step');
     var scenes = gsap.utils.toArray('.story-scene');
     var idxEl = document.getElementById('story-index');
     var activeChapter = 0;
 
     function setChapter(i) {
-      if (i === activeChapter) return;
       activeChapter = i;
       if (idxEl) idxEl.textContent = 'CHAPTER 0' + (i + 1) + ' / 0' + steps.length;
       scenes.forEach(function (sc, idx) { sc.classList.toggle('is-active', idx === i); });
     }
 
-    gsap.set(steps.slice(1), { autoAlpha: 0, y: stepOffset });
-    var tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: '.story',
-        start: 'top top',
-        end: '+=' + steps.length * (desktop ? 92 : 78) + '%',
-        pin: true,
-        scrub: smoothScrub,
-        anticipatePin: 1,
-        onUpdate: function (self) {
-          var idx = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
-          setChapter(idx);
+    if (desktop) {
+      gsap.set(steps.slice(1), { autoAlpha: 0, y: stepOffset });
+      var tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: '.story',
+          start: 'top top',
+          end: '+=130%',
+          pin: true,
+          scrub: smoothScrub,
+          anticipatePin: 1,
+          onUpdate: function (self) {
+            var idx = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
+            if (idx !== activeChapter) setChapter(idx);
+          }
         }
-      }
-    });
-    steps.forEach(function (step, i) {
-      if (i === 0) return;
-      tl.to(steps[i - 1], { autoAlpha: 0, y: -stepOffset, duration: 0.45 }, i - 0.45)
-        .fromTo(step, { autoAlpha: 0, y: stepOffset }, { autoAlpha: 1, y: 0, duration: 0.45 }, i - 0.2);
-    });
+      });
+      steps.forEach(function (step, i) {
+        if (i === 0) return;
+        tl.to(steps[i - 1], { autoAlpha: 0, y: -stepOffset, duration: 0.4 }, i - 0.45)
+          .fromTo(step, { autoAlpha: 0, y: stepOffset }, { autoAlpha: 1, y: 0, duration: 0.4 }, i - 0.2);
+      });
+    } else {
+      gsap.set(steps, { autoAlpha: 1, y: 0 });
+      var timer = setInterval(function () {
+        setChapter((activeChapter + 1) % steps.length);
+      }, 2800);
+      steps.forEach(function (step, i) {
+        step.addEventListener('click', function () {
+          clearInterval(timer);
+          setChapter(i);
+        });
+      });
+      return function () { clearInterval(timer); };
+    }
 
     // Horizontal rail activates ONLY when 4+ projects need scrolling
     if (projectsSec.classList.contains('is-rail-mode')) {
